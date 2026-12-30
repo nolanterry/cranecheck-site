@@ -1,25 +1,26 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
+import { GuideNote } from "@/components/guide-note";
 
 interface TocItem {
   id: string;
   text: string;
 }
 
+/**
+ * Rendered at the top of every guide: the shared note, then a list of the
+ * article's sections built from its h2 headings.
+ */
 export function TableOfContents() {
   const [items, setItems] = useState<TocItem[]>([]);
-  const [activeId, setActiveId] = useState<string>("");
-  const [isOpen, setIsOpen] = useState(true);
 
   useEffect(() => {
-    const article = document.querySelector("article") || document.querySelector("main");
+    const article = document.querySelector("main article") || document.querySelector("main");
     if (!article) return;
-
-    const headings = article.querySelectorAll("h2");
-    const tocItems: TocItem[] = [];
-
-    headings.forEach((heading, index) => {
+    const found: TocItem[] = [];
+    article.querySelectorAll("h2").forEach((heading, index) => {
+      if (heading.closest("[data-toc-skip]")) return;
       const text = heading.textContent?.trim() || "";
       if (!text) return;
       const id =
@@ -30,94 +31,38 @@ export function TableOfContents() {
           .replace(/^-|-$/g, "") ||
         `section-${index}`;
       if (!heading.id) heading.id = id;
-      tocItems.push({ id, text });
+      found.push({ id, text });
     });
+    setItems(found);
 
-    setItems(tocItems);
+    // Wide tables scroll sideways; make that region reachable by keyboard.
+    article.querySelectorAll("table").forEach((table) => {
+      const wrap = table.parentElement;
+      if (wrap && wrap !== article && wrap.scrollWidth > wrap.clientWidth && !wrap.hasAttribute("tabindex")) {
+        wrap.setAttribute("tabindex", "0");
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", "Table, scrolls sideways");
+      }
+    });
   }, []);
 
-  const handleScroll = useCallback(() => {
-    if (items.length === 0) return;
-    const scrollY = window.scrollY + 120;
-
-    for (let i = items.length - 1; i >= 0; i--) {
-      const el = document.getElementById(items[i].id);
-      if (el && el.offsetTop <= scrollY) {
-        setActiveId(items[i].id);
-        return;
-      }
-    }
-    setActiveId("");
-  }, [items]);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
-  if (items.length < 3) return null;
-
   return (
-    <nav
-      className="my-8 rounded-xl border p-5"
-      style={{ borderColor: "#FFF4EB", backgroundColor: "#FFF4EB" + "33" }}
-      aria-label="Table of contents"
-    >
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between w-full text-left"
-        aria-expanded={isOpen}
-      >
-        <span className="text-sm font-semibold uppercase tracking-wider" style={{ color: "#FF6B00" }}>
-          📑 In This Article
-        </span>
-        <svg
-          className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-          style={{ color: "#FF6B00" }}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-      {isOpen && (
-        <ol className="mt-3 space-y-1.5 list-none pl-0" role="list">
-          {items.map((item, index) => (
-            <li key={item.id} className="flex items-start gap-2">
-              <span
-                className="flex-shrink-0 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center mt-0.5"
-                style={{
-                  backgroundColor: activeId === item.id ? "#FF6B00" : "#FFF4EB",
-                  color: activeId === item.id ? "#fff" : "#c45200",
-                }}
-              >
-                {index + 1}
-              </span>
-              <a
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.getElementById(item.id);
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    history.replaceState(null, "", `#${item.id}`);
-                  }
-                }}
-                className="text-sm leading-snug transition-colors duration-150 no-underline"
-                style={{
-                  color: activeId === item.id ? "#FF6B00" : "#6b7280",
-                  fontWeight: activeId === item.id ? 600 : 400,
-                }}
-                aria-current={activeId === item.id ? "location" : undefined}
-              >
-                {item.text}
-              </a>
-            </li>
-          ))}
-        </ol>
+    <div className="not-prose mb-8">
+      <GuideNote />
+      {items.length >= 3 && (
+        <nav aria-label="In this guide" className="guide-toc mt-6 border-t-[1.5px] border-ink pt-3">
+          <p className="font-semibold text-ink">In this guide</p>
+          <ol className="mt-2 grid gap-0.5 list-decimal pl-6 text-[0.98rem] marker:text-ink-muted marker:tnum">
+            {items.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="inline-block py-2.5 leading-snug text-ink underline-offset-4">
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       )}
-    </nav>
+    </div>
   );
 }

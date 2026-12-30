@@ -1,57 +1,70 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { NewsletterSignup } from "@/components/newsletter-signup";
-import { BlogSearch } from "@/components/blog-search";
+import { GuideNote } from "@/components/guide-note";
+import { GuideIndex, type GuideRow } from "@/components/guide-index";
 import { POSTS } from "@/lib/blog-posts";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "OSHA crane inspection guides, compliance tips, and industry insights from CraneCheck. Stay informed on crane safety regulations and best practices.",
+  title: "Guides",
+  description: "Crane inspection guides from CraneCheck, grouped by topic. For information only; not legal, safety or engineering advice.",
   alternates: { canonical: "/blog" },
 };
 
+/** Index groups, built from each post's existing category. */
+const GROUPS: { id: string; label: string; categories: string[] }[] = [
+  {
+    id: "inspections",
+    label: "Inspections and checklists",
+    categories: ["Inspection", "Checklists", "Templates", "Maintenance", "Equipment", "Engineering"],
+  },
+  { id: "rules", label: "Rules, records and certification", categories: ["Compliance", "Regulations", "Certification"] },
+  { id: "site-work", label: "Site work and lifting", categories: ["Safety", "Operations", "Rigging", "Planning", "Construction"] },
+  { id: "industry", label: "Industry and technology", categories: ["Technology", "Industry", "Business"] },
+];
+
+function groupOf(category: string) {
+  return GROUPS.find((g) => g.categories.includes(category))?.id ?? "industry";
+}
+
 export default function BlogPage() {
+  const rows: GuideRow[] = [...POSTS]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.title.localeCompare(b.title))
+    .map((p) => ({ slug: p.slug, title: p.title, date: p.date, group: groupOf(p.category) }));
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://cranecheck.co"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://cranecheck.co/blog"
-      }
-    ]
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://cranecheck.co" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: "https://cranecheck.co/blog" },
+    ],
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header />
-      <main id="main-content">
-        <section className="bg-gradient-to-br from-navy via-navy-light to-navy py-20 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Blog</h1>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              OSHA crane inspection guides, compliance tips, and industry insights.
+      <main id="main-content" className="max-w-[1200px] mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-16">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end mb-8">
+          <div>
+            <h1 className="text-[2.4rem] md:text-[3rem] leading-[1.03]" style={{ fontStretch: "80%", fontWeight: 800 }}>
+              Guides
+            </h1>
+            <p className="mt-3 text-[1.1rem] leading-snug">
+              <span className="tnum">{rows.length}</span> guides on crane inspections and records, newest first in each
+              group.{" "}
+              <Link href="/blog/tag" className="link">
+                Browse by tag
+              </Link>
+              .
             </p>
           </div>
-        </section>
-
-        <section className="py-20 bg-white">
-          <div className="max-w-4xl mx-auto px-4">
-            <BlogSearch posts={POSTS} />
-          </div>
-        </section>
+          <GuideNote />
+        </div>
+        <GuideIndex groups={GROUPS.map(({ id, label }) => ({ id, label }))} rows={rows} />
       </main>
-        <div className="max-w-3xl mx-auto px-4"><NewsletterSignup /></div>
       <Footer />
     </>
   );

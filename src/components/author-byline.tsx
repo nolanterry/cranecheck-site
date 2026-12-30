@@ -1,31 +1,20 @@
 import Link from "next/link";
+import { getAuthorBySlug } from "@/lib/authors";
 
-export function AuthorByline({ name, slug, role }: { name: string; slug: string; role: string }) {
+/**
+ * Byline for a guide. The name comes from the author list, not from the post,
+ * so every post shows the same plain name. `name` and `role` are accepted for
+ * the existing post markup but not displayed.
+ */
+export function AuthorByline({ slug }: { name?: string; slug: string; role?: string }) {
+  const author = getAuthorBySlug(slug);
+  const name = author?.name ?? "CraneCheck";
   return (
-    <div className="flex items-center gap-2 text-sm text-gray-500">
-      <svg
-        className="h-4 w-4 text-gray-400"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={1.5}
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-        />
-      </svg>
-      <span>
-        By{" "}
-        <Link
-          href={`/blog/authors/${slug}`}
-          className="text-brand hover:text-brand-dark font-medium transition-colors hover:underline"
-        >
-          {name}
-        </Link>
-        , {role}
-      </span>
-    </div>
+    <p className="byline text-[0.95rem] text-ink-muted">
+      By{" "}
+      <Link href={`/blog/authors/${author?.slug ?? "cranecheck-team"}`} className="text-ink underline underline-offset-4 font-medium">
+        {name}
+      </Link>
+    </p>
   );
 }

@@ -529,16 +529,6 @@ export const POSTS: BlogPost[] = [
     readTime: "10 min read",
     category: "Safety",
     tags: ["safety", "maintenance", "construction", "inspection"],
-    author: "cranecheck-team",
-  },
-  {
-    slug: "crawler-crane-inspection-checklist",
-    title: "Crawler Crane Inspection Checklist: Tracks, Undercarriage & OSHA Compliance",
-    excerpt: "Crawler cranes have unique inspection requirements — track tension, roller wear, sprocket condition, and undercarriage integrity. Get the complete inspection checklist with OSHA and manufacturer compliance points.",
-    date: "April 2, 2026",
-    readTime: "10 min read",
-    category: "Checklists",
-    tags: ["checklists", "inspection", "compliance", "mobile-crane"],
     author: "nolan-terry",
   },
   {
@@ -549,7 +539,7 @@ export const POSTS: BlogPost[] = [
     readTime: "11 min read",
     category: "Inspection",
     tags: ["inspection", "mobile-crane", "maintenance", "safety"],
-    author: "cranecheck-team",
+    author: "nolan-terry",
   },
   {
     slug: "crane-wind-speed-limits",
@@ -569,16 +559,6 @@ export const POSTS: BlogPost[] = [
     readTime: "11 min read",
     category: "Safety",
     tags: ["safety", "osha", "construction", "regulations"],
-    author: "cranecheck-team",
-  },
-  {
-    slug: "crane-signal-person-requirements",
-    title: "Crane Signal Person Requirements: Certification, Hand Signals & OSHA Rules",
-    excerpt: "Every crane lift requiring signals needs a qualified signal person. Learn OSHA certification requirements, standard hand signals, communication protocols, and qualification testing procedures.",
-    date: "April 2, 2026",
-    readTime: "10 min read",
-    category: "Certification",
-    tags: ["certification", "safety", "osha", "construction"],
     author: "nolan-terry",
   },
   {
@@ -759,7 +739,7 @@ export const POSTS: BlogPost[] = [
     readTime: "12 min read",
     category: "Compliance",
     tags: ["overhead-crane", "compliance", "osha", "inspection"],
-    author: "cranecheck-team",
+    author: "nolan-terry",
   },
   {
     slug: "crane-load-chart-documentation",
@@ -809,7 +789,7 @@ export const POSTS: BlogPost[] = [
     readTime: "12 min read",
     category: "Safety",
     tags: ["wire-rope", "safety", "inspection", "ansi-b30"],
-    author: "nolan-terry",
+    author: "cranecheck-team",
   },
   {
     slug: "crane-operator-certification-requirements",
