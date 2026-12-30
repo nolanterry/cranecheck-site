@@ -151,19 +151,13 @@ export default function WebinarsPage() {
             </p>
             {submitted ? (
               <div className="flex items-center justify-center gap-2 text-green-700 bg-green-50 rounded-lg p-4">
-                <CheckCircle size={20} /> You&apos;re on the list! We&apos;ll email you before our next webinar.
+                <span role="status">This form isn&apos;t connected yet, so nothing was sent.</span>
               </div>
             ) : (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (email) {
-                    setSubmitted(true);
-                    // Store in localStorage for now (will connect to email platform later)
-                    const existing = JSON.parse(localStorage.getItem("webinar-signups") || "[]");
-                    existing.push({ email, source: "webinars-page", date: new Date().toISOString() });
-                    localStorage.setItem("webinar-signups", JSON.stringify(existing));
-                  }
+                  if (email) setSubmitted(true);
                 }}
                 className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
               >

@@ -65,11 +65,8 @@ export default function ROICalculatorPage() {
   const handleSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    const leads = JSON.parse(localStorage.getItem("cranecheck_roi_leads") || "[]");
-    leads.push({ email, cranes, hours, rate, inspectors, annualSavings, roi, ts: new Date().toISOString() });
-    localStorage.setItem("cranecheck_roi_leads", JSON.stringify(leads));
     setSubmitted(true);
-  }, [email, cranes, hours, rate, inspectors, annualSavings, roi]);
+  }, [email]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -177,7 +174,7 @@ export default function ROICalculatorPage() {
                 </form>
               ) : (
                 <div className="mt-auto bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-4 text-center">
-                  <p className="text-emerald-400 font-medium">✓ We&apos;ll send your custom ROI report shortly!</p>
+                  <p role="status" className="text-emerald-400 font-medium">This form isn&apos;t connected yet, so nothing was sent.</p>
                 </div>
               )}
             </motion.div>

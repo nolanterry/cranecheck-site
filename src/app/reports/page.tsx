@@ -97,21 +97,13 @@ export default function ReportsPage() {
             </p>
             {submitted ? (
               <div className="flex items-center justify-center gap-2 text-green-400">
-                <CheckCircle size={20} />
-                <span>You're subscribed! Check your inbox for confirmation.</span>
+                <span role="status">This form isn&apos;t connected yet, so nothing was sent.</span>
               </div>
             ) : (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (email) {
-                    const existing = JSON.parse(localStorage.getItem("cranecheck-report-subscribers") || "[]");
-                    if (!existing.includes(email)) {
-                      existing.push(email);
-                      localStorage.setItem("cranecheck-report-subscribers", JSON.stringify(existing));
-                    }
-                    setSubmitted(true);
-                  }
+                  if (email) setSubmitted(true);
                 }}
                 className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
               >

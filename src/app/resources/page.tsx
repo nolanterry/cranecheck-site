@@ -75,7 +75,8 @@ export default function ResourcesPage() {
   const [email, setEmail] = useState("");
   const [activeResource, setActiveResource] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<Set<string>>(new Set());
-  const [globalUnlocked, setGlobalUnlocked] = useState(false);
+  const [globalUnlocked] = useState(false);
+  const [notice, setNotice] = useState(false);
 
   const handleDownload = async (slug: string) => {
     if (globalUnlocked || submitted.has(slug)) {
@@ -89,22 +90,7 @@ export default function ResourcesPage() {
     e.preventDefault();
     if (!email || !activeResource) return;
 
-    try {
-      await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: `resource-${activeResource}` }),
-      });
-    } catch {
-      // Best-effort
-    }
-
-    const newSubmitted = new Set(submitted);
-    newSubmitted.add(activeResource);
-    setSubmitted(newSubmitted);
-    setGlobalUnlocked(true);
-    setActiveResource(null);
-    localStorage.setItem("cranecheck-resources-email", email);
+    setNotice(true);
   };
 
   return (
@@ -198,6 +184,11 @@ export default function ResourcesPage() {
               <p className="text-sm text-gray-600 mb-6">
                 Enter your email to unlock all resources instantly. No spam — just crane safety content.
               </p>
+              {notice && (
+                <p role="status" className="mb-4 text-sm text-gray-700">
+                  This form isn&apos;t connected yet, so nothing was sent.
+                </p>
+              )}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <input
                   type="email"

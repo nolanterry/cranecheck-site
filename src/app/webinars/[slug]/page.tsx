@@ -198,32 +198,13 @@ export default function WebinarDetailPage() {
 
                 {registered ? (
                   <div className="text-center py-6">
-                    <CheckCircle size={40} className="text-green-600 mx-auto mb-3" />
-                    <p className="font-semibold text-gray-900 mb-1">
-                      {isUpcoming ? "You're Registered!" : "Check Your Email!"}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {isUpcoming
-                        ? "We'll email you a reminder and the join link before the session."
-                        : "We've sent you a link to watch the recording."}
-                    </p>
+                    <p role="status" className="text-sm text-gray-700">This form isn&apos;t connected yet, so nothing was sent.</p>
                   </div>
                 ) : (
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
-                      if (email) {
-                        setRegistered(true);
-                        const existing = JSON.parse(localStorage.getItem("webinar-registrations") || "[]");
-                        existing.push({
-                          email,
-                          name,
-                          company,
-                          webinar: webinar.slug,
-                          date: new Date().toISOString(),
-                        });
-                        localStorage.setItem("webinar-registrations", JSON.stringify(existing));
-                      }
+                      if (email) setRegistered(true);
                     }}
                     className="space-y-3"
                   >

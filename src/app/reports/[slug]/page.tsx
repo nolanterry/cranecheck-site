@@ -151,21 +151,7 @@ export default function ReportDetailPage() {
                 {unlocked ? (
                   <div className="text-center">
                     <CheckCircle size={48} className="mx-auto text-green-500 mb-4" />
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Report Unlocked!</h3>
-                    <p className="text-sm text-gray-600 mb-4">
-                      Thank you! The full report will be sent to your email shortly.
-                    </p>
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                      <p className="text-sm text-green-700">
-                        While we prepare your report, explore CraneCheck to see how digital inspections work in practice.
-                      </p>
-                    </div>
-                    <a
-                      href="https://app.cranecheck.co/sign-up"
-                      className="block mt-4 bg-brand hover:bg-brand-dark text-white font-medium py-3 rounded-lg transition-colors"
-                    >
-                      Try CraneCheck Free
-                    </a>
+                    <p role="status" className="text-sm text-gray-700">This form isn&apos;t connected yet, so nothing was sent.</p>
                   </div>
                 ) : (
                   <>
@@ -179,12 +165,7 @@ export default function ReportDetailPage() {
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
-                        if (email && name) {
-                          const leads = JSON.parse(localStorage.getItem("cranecheck-report-leads") || "[]");
-                          leads.push({ name, email, company, report: report.slug, date: new Date().toISOString() });
-                          localStorage.setItem("cranecheck-report-leads", JSON.stringify(leads));
-                          setUnlocked(true);
-                        }
+                        if (email && name) setUnlocked(true);
                       }}
                       className="space-y-4"
                     >
