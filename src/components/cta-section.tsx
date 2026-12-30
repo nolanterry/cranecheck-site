@@ -1,27 +1,21 @@
-"use client";
-
-import { ArrowRight } from "lucide-react";
-
-const SIGNUP_URL = "https://app.cranecheck.co/sign-up";
+import Link from "next/link";
 
 export function CTASection() {
   return (
-    <section className="py-20 bg-gradient-to-br from-navy via-navy-light to-navy text-white">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Stop gambling with paper checklists.
-        </h2>
-        <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-          The next OSHA inspector won&apos;t accept &ldquo;we lost that binder.&rdquo;
-          CraneCheck gives you digital, searchable inspection records — starting today.
+    <section className="bg-tint border-y-[1.5px] border-ink">
+      <div className="max-w-[860px] mx-auto px-4 md:px-6 py-12">
+        <h2 className="text-[1.6rem] md:text-[2rem] leading-tight">A printable crane inspection checklist</h2>
+        <p className="mt-3 text-[1.08rem] leading-snug text-ink">
+          Each shift, monthly and annual, with the rule&apos;s paragraph numbers. Free, no email needed.
         </p>
-        <a
-          href={SIGNUP_URL}
-          className="inline-flex items-center gap-2 bg-brand text-white font-semibold px-8 py-4 rounded-lg hover:bg-brand-dark transition-colors"
-        >
-          Start Free Trial <ArrowRight size={18} />
-        </a>
-        <p className="text-sm text-gray-400 mt-4">14 days free · No credit card · Cancel anytime</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/checklist" className="btn-main">
+            Get the free checklist
+          </Link>
+          <Link href="/#early-access" className="btn-quiet">
+            Join the early access list
+          </Link>
+        </div>
       </div>
     </section>
   );

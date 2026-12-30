@@ -1,65 +1,82 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { Logo } from "@/components/logo";
 
 const NAV = [
-  { label: "Features", href: "/features" },
+  { label: "Checklist", href: "/checklist" },
+  { label: "How it works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
-  { label: "Demo", href: "/demo" },
+  { label: "Guides", href: "/blog" },
 ];
-
-const SIGNUP_URL = "https://app.cranecheck.co/sign-up";
-const LOGIN_URL = "https://app.cranecheck.co/login";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-1.5">
-          <Image src="/logo.svg" alt="CraneCheck" width={28} height={28} />
-          <span className="font-bold text-lg text-gray-900">CraneCheck</span>
-        </Link>
+    <header className="no-print bg-white border-b border-ink text-ink">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-[68px] flex items-center justify-between gap-6">
+        <Logo />
 
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Main" className="hidden md:flex items-center gap-1">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+            <Link
+              key={n.href}
+              href={n.href}
+              className="px-3 min-h-[44px] inline-flex items-center text-[0.98rem] font-medium hover:underline underline-offset-4"
+            >
               {n.label}
             </Link>
           ))}
-          <a href={LOGIN_URL} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Log In</a>
-          <a href={SIGNUP_URL} className="bg-brand text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-brand-dark transition-colors">
-            Start Free Trial
-          </a>
+          <Link href="/checklist" className="btn-main ml-4 !min-h-[44px]">
+            Get the free checklist
+          </Link>
         </nav>
 
         <button
+          ref={buttonRef}
+          type="button"
           onClick={() => setOpen(!open)}
-          className="md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
+          className="md:hidden min-h-[44px] min-w-[44px] px-3 border border-ink font-semibold"
           aria-expanded={open}
           aria-controls="mobile-menu"
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? "Close" : "Menu"}
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile navigation" className="md:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-3">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block text-gray-600 py-2">
-              {n.label}
-            </Link>
-          ))}
-          <a href={LOGIN_URL} className="block text-center text-gray-600 py-2">Log In</a>
-          <a href={SIGNUP_URL} className="block bg-brand text-white text-center font-medium px-5 py-3 rounded-lg">
-            Start Free Trial
-          </a>
+        <nav id="mobile-menu" aria-label="Main" className="md:hidden border-t border-rule px-4 pb-5">
+          <ul>
+            {NAV.map((n) => (
+              <li key={n.href} className="border-b border-rule">
+                <Link
+                  href={n.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center min-h-[48px] text-[1.05rem] font-medium"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/checklist" onClick={() => setOpen(false)} className="btn-main w-full mt-4">
+            Get the free checklist
+          </Link>
         </nav>
       )}
     </header>

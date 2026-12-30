@@ -1,13 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import { ExitIntentPopup } from "@/components/exit-intent-popup";
-import { CookieConsent } from "@/components/cookie-consent";
-import { PromoBar } from "@/components/promo-bar";
-import { MobileCtaBar } from "@/components/mobile-cta-bar";
-import { SocialProofToast } from "@/components/social-proof-toast";
-
-const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -15,15 +7,18 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const DESCRIPTION =
+  "CraneCheck is for recording crane inspections. Your competent or qualified person does the inspection and makes every call. Free printable checklist for 29 CFR 1926.1412.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://cranecheck.co"),
-  title: { default: "CraneCheck — OSHA Crane Inspection Software", template: "%s | CraneCheck" },
-  description: "Digital crane inspection record keeping, structured around 29 CFR 1926.1412. Replace paper checklists and keep records organized.",
+  title: { default: "CraneCheck: crane inspection records, kept in order", template: "%s | CraneCheck" },
+  description: DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: "CraneCheck",
-    title: "CraneCheck — OSHA Crane Inspection Compliance Made Simple",
-    description: "Digital crane inspections in under 3 minutes. Photo evidence, deficiency tracking, PDF compliance reports. Try free for 14 days.",
+    title: "CraneCheck: crane inspection records, kept in order",
+    description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image" },
   icons: {
@@ -35,111 +30,34 @@ export const metadata: Metadata = {
 const structuredData = [
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "CraneCheck",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "iOS, Android, Web",
-    url: "https://cranecheck.co",
-    description:
-      "Mobile-first OSHA crane inspection compliance software. Digital pre-shift inspections, deficiency tracking, and PDF audit reports.",
-    offers: {
-      "@type": "Offer",
-      price: "199",
-      priceCurrency: "USD",
-      priceValidUntil: "2027-12-31",
-    },
-  },
-  {
-    "@context": "https://schema.org",
     "@type": "Organization",
     name: "CraneCheck",
     url: "https://cranecheck.co",
-    logo: "https://cranecheck.co/favicon-32.png",
-    description:
-      "OSHA crane inspection compliance software for construction and industrial crane operators.",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "sales",
-      url: "https://cranecheck.co/demo",
-    },
-    sameAs: [],
+    logo: "https://cranecheck.co/apple-touch-icon.png",
+    description: "Crane inspection record keeping. Your competent or qualified person does the inspection and makes every call.",
   },
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How long does it take to complete an inspection?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Most operators complete a full pre-shift inspection in under 3 minutes. That's faster than filling out a paper form — and the result is a timestamped, GPS-tagged, photo-documented digital record.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What happens when an operator finds a deficiency?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The deficiency is logged with photos, assigned for corrective action, and tracked through resolution. Safety directors get instant notifications.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I try CraneCheck before committing?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. We offer a 14-day free trial with up to 3 cranes. No credit card required. You'll have access to every feature so you can see how CraneCheck works with your actual fleet and crew.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does pricing work?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "CraneCheck is $199/month (or $169/month on annual billing) which includes 5 cranes. Additional cranes are $29/crane/month. Every plan includes unlimited inspections, all features, and support.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Will OSHA accept digital inspection records?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. OSHA requires that inspection records be maintained and available for review — they do not require paper. Digital records that include the inspector's name, date, equipment identification, and findings satisfy OSHA's documentation requirements.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do I get my team started?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Sign up for a free trial, add your cranes to the equipment registry, invite your operators, and they can start inspecting the same day. No training required.",
-        },
-      },
-    ],
+    "@type": "WebSite",
+    name: "CraneCheck",
+    url: "https://cranecheck.co",
   },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-white text-gray-900 antialiased`}>
-        <PromoBar />
+      <head>
+        <link rel="preload" href="/fonts/archivo/Archivo-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body className="bg-white text-ink antialiased">
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
         {structuredData.map((data, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-          />
+          <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
         ))}
         {children}
-        <ExitIntentPopup />
-        <MobileCtaBar />
-        <CookieConsent />
-        <SocialProofToast />
       </body>
     </html>
   );

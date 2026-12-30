@@ -1,59 +1,47 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Page Not Found — CraneCheck",
-  description: "The page you're looking for doesn't exist. Browse our crane inspection software features, pricing, blog, and more.",
+  title: "Page not found",
+  description: "This page doesn't exist on cranecheck.co.",
 };
 
-const suggestions = [
-  { href: "/", label: "Home", desc: "Back to the homepage" },
-  { href: "/features", label: "Features", desc: "See what CraneCheck can do" },
-  { href: "/pricing", label: "Pricing", desc: "Simple, transparent plans" },
-  { href: "/blog", label: "Blog", desc: "Crane inspection tips & compliance guides" },
-  { href: "/demo", label: "Book a Demo", desc: "See CraneCheck in action" },
-  { href: "/help", label: "Help Center", desc: "Find answers to common questions" },
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/checklist", label: "Free crane inspection checklist" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/blog", label: "Guides" },
 ];
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="min-h-[70vh] flex items-center justify-center px-6 py-24">
-      <div className="text-center max-w-2xl mx-auto">
-        <p className="text-6xl font-bold" style={{ color: "var(--color-brand, #FF6B00)" }}>
-          404
-        </p>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Page not found
-        </h1>
-        <p className="mt-4 text-lg text-gray-600">
-          Sorry, we couldn't find the page you're looking for. It may have been moved or no longer exists.
-        </p>
-
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-          {suggestions.map((s) => (
-            <Link
-              key={s.href}
-              href={s.href}
-              className="group rounded-lg border border-gray-200 p-4 hover:border-orange-300 hover:bg-orange-50 transition-colors"
-            >
-              <p className="font-semibold text-gray-900 group-hover:text-orange-600">
-                {s.label} →
-              </p>
-              <p className="mt-1 text-sm text-gray-500">{s.desc}</p>
-            </Link>
-          ))}
+    <>
+      <Header />
+      <main id="main-content" className="max-w-[1200px] mx-auto px-4 md:px-6 pt-12 pb-20 grid gap-10 md:grid-cols-[1fr_1fr]">
+        <div>
+          <p className="tnum text-ink-muted font-semibold">Error 404</p>
+          <h1 className="mt-2 text-[2.4rem] md:text-[3rem] leading-[1.03]" style={{ fontStretch: "80%", fontWeight: 800 }}>
+            Page not found
+          </h1>
+          <p className="mt-4 text-[1.1rem] leading-snug max-w-[28rem]">
+            There&apos;s no page at this address. It may have moved, or the link may be wrong.
+          </p>
         </div>
-
-        <div className="mt-10">
-          <Link
-            href="/"
-            className="inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors"
-            style={{ backgroundColor: "var(--color-brand, #FF6B00)" }}
-          >
-            ← Back to Home
-          </Link>
-        </div>
-      </div>
-    </main>
+        <nav aria-label="Pages" className="md:pt-8">
+          <ul className="border-t-[1.5px] border-ink">
+            {LINKS.map((l) => (
+              <li key={l.href} className="border-b border-rule">
+                <Link href={l.href} className="flex items-center min-h-[52px] text-[1.1rem] font-medium hover:underline underline-offset-4">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -1,101 +1,69 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/logo";
 
-const PRODUCT_LINKS = [
-  { label: "Features", href: "/features" },
-  { label: "Integrations", href: "/integrations" },
+const SITE_LINKS = [
+  { label: "Free checklist", href: "/checklist" },
+  { label: "How it works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
+  { label: "Guides", href: "/blog" },
+  { label: "How your records are handled", href: "/security" },
   { label: "Contact", href: "/contact" },
-  { label: "Blog", href: "/blog" },
-  { label: "Use Cases", href: "/use-cases" },
-  { label: "Resources", href: "/resources" },
-  { label: "Help Center", href: "/help" },
-  { label: "Getting Started", href: "/getting-started" },
-  { label: "Migration Guides", href: "/migrate-from" },
-  { label: "Webinars", href: "/webinars" },
-  { label: "Glossary", href: "/glossary" },
-  { label: "Partners", href: "/partners" },
-  { label: "Careers", href: "/careers" },
-  { label: "Status", href: "/status" },
-  { label: "Reports", href: "/reports" },
-  { label: "Developers", href: "/developers" },
 ];
 
-const RESOURCE_LINKS = [
-  { label: "OSHA Crane Inspection Requirements", href: "/blog/osha-crane-inspection-requirements" },
-  { label: "Daily Crane Inspection Checklist", href: "/blog/daily-crane-inspection-checklist" },
-  { label: "Crane Inspection Software vs Paper", href: "/blog/crane-inspection-software-vs-paper" },
-  { label: "How to Prepare for an OSHA Audit", href: "/blog/osha-crane-audit-preparation" },
-  { label: "29 CFR 1926.1412 Explained", href: "/blog/29-cfr-1926-1412-explained" },
-];
-
-const COMPLIANCE_LINKS = [
-  { label: "29 CFR 1926.1412", href: "/blog/29-cfr-1926-1412-explained" },
-  { label: "29 CFR 1910.179", href: "/blog/osha-crane-inspection-requirements" },
-  { label: "OSHA Crane Audits", href: "/blog/osha-crane-audit-preparation" },
+const LEGAL_LINKS = [
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of service", href: "/terms" },
+  { label: "Accessibility", href: "/accessibility" },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white" role="contentinfo">
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-4 gap-10">
-          <div>
-            <div className="flex items-center gap-1.5 mb-4">
-              <Image src="/logo.svg" alt="CraneCheck" width={28} height={28} className="invert" />
-              <span className="font-bold text-lg">CraneCheck</span>
-            </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Digital crane inspection record keeping, structured around 29 CFR 1926.1412.
-            </p>
-            <p className="text-sm text-gray-500 mt-4">
-              support@cranecheck.co
+    <footer className="no-print on-blue bg-ink text-white" role="contentinfo">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-6 pt-12 pb-10">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_0.8fr]">
+          <div className="max-w-md">
+            <Logo className="text-white" />
+            <p className="mt-4 text-[0.98rem] leading-relaxed text-[#dbe5f0]">
+              CraneCheck is for recording crane inspections. Your competent or qualified person does the
+              inspection and makes every call.
             </p>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-sm mb-4 text-gray-300">Product</h4>
-            <div className="space-y-2.5">
-              {PRODUCT_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className="block text-sm text-gray-400 hover:text-white transition-colors">
-                  {link.label}
-                </Link>
+          <nav aria-label="Site">
+            <h2 className="text-[0.95rem] mb-2 text-white">Site</h2>
+            <ul className="border-t border-white/30">
+              {SITE_LINKS.map((link) => (
+                <li key={link.href} className="border-b border-white/30">
+                  <Link href={link.href} className="flex items-center min-h-[44px] text-[#e6edf5] hover:text-white hover:underline underline-offset-4">
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
 
-          <div>
-            <h4 className="font-semibold text-sm mb-4 text-gray-300">Resources</h4>
-            <div className="space-y-2.5">
-              {RESOURCE_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className="block text-sm text-gray-400 hover:text-white transition-colors">
-                  {link.label}
-                </Link>
+          <nav aria-label="Legal">
+            <h2 className="text-[0.95rem] mb-2 text-white">Legal</h2>
+            <ul className="border-t border-white/30">
+              {LEGAL_LINKS.map((link) => (
+                <li key={link.href} className="border-b border-white/30">
+                  <Link href={link.href} className="flex items-center min-h-[44px] text-[#e6edf5] hover:text-white hover:underline underline-offset-4">
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-sm mb-4 text-gray-300">Compliance</h4>
-            <div className="space-y-2.5">
-              {COMPLIANCE_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className="block text-sm text-gray-400 hover:text-white transition-colors">
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-700 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} CraneCheck. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-gray-300 transition-colors">Terms of Service</Link>
-            <Link href="/accessibility" className="hover:text-gray-300 transition-colors">Accessibility</Link>
-            <Link href="/security" className="hover:text-gray-300 transition-colors">Security</Link>
-          </div>
+        <div className="mt-10 pt-5 border-t border-white/30 flex flex-col md:flex-row md:justify-between md:items-center gap-2 text-[0.9rem] text-[#c9d6e5]">
+          <p className="tnum">&copy; {new Date().getFullYear()} CraneCheck</p>
+          <p>
+            Set in Archivo,{" "}
+            <a href="/fonts/archivo/OFL.txt" className="underline underline-offset-4 hover:text-white inline-flex items-center min-h-[44px]">
+              SIL Open Font License
+            </a>
+          </p>
         </div>
       </div>
     </footer>
