@@ -1,13 +1,16 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Mail, Phone, MapPin } from "lucide-react";
-import type { Metadata } from "next";
 import { ContactForm } from "./contact-form";
+
+const DESCRIPTION = "Contact CraneCheck. The contact form isn't connected yet, so messages can't be sent from this site for now.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact CraneCheck for questions about crane inspection software, enterprise pricing, or OSHA compliance. We're here to help.",
+  description: DESCRIPTION,
   alternates: { canonical: "/contact" },
+  openGraph: { title: "Contact | CraneCheck", description: DESCRIPTION, url: "/contact" },
 };
 
 export default function ContactPage() {
@@ -15,74 +18,36 @@ export default function ContactPage() {
     <>
       <Header />
       <main id="main-content">
-        <section className="bg-gradient-to-br from-navy via-navy-light to-navy py-20 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Get in Touch</h1>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Questions about CraneCheck? Need enterprise pricing? Want a demo? We&apos;re here to help.
-            </p>
+        <div className="max-w-[1200px] mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-16 grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <h1 className="text-[2.4rem] md:text-[3rem] leading-[1.03]" style={{ fontStretch: "80%", fontWeight: 800 }}>
+              Contact
+            </h1>
+            <div className="mt-6 border-t-[1.5px] border-ink">
+              <p className="py-4 border-b border-rule leading-snug">
+                <span className="font-semibold">This form isn&apos;t connected yet.</span> Messages can&apos;t be sent from
+                this site for now, and nothing you type is stored.
+              </p>
+              <p className="py-4 border-b border-rule leading-snug">Sign-ups for CraneCheck aren&apos;t open yet.</p>
+              <p className="py-4 border-b border-rule leading-snug">
+                Looking for the inspection checklist?{" "}
+                <Link href="/checklist" className="link">
+                  It&apos;s free, with no email needed
+                </Link>
+                .
+              </p>
+            </div>
           </div>
-        </section>
-
-        <section className="py-20 bg-white">
-          <div className="max-w-5xl mx-auto px-4">
-            <div className="grid md:grid-cols-3 gap-12">
-              <div className="md:col-span-2">
-                <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
+          <div className="border-[1.5px] border-ink">
+            <div className="h-[6px] bg-ink" aria-hidden="true" />
+            <div className="px-5 md:px-7 py-6">
+              <h2 className="type-form text-[1.4rem]">Message</h2>
+              <div className="mt-5">
                 <ContactForm />
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-bold mb-6">Other Ways to Reach Us</h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center shrink-0">
-                      <Mail className="text-brand" size={20} />
-                    </div>
-                    <div>
-                      <p className="font-medium text-sm">Email</p>
-                      <p className="text-sm text-gray-600">support@cranecheck.co</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center shrink-0">
-                      <Phone className="text-brand" size={20} />
-                    </div>
-                    <div>
-                      <p className="font-medium text-sm">Phone</p>
-                      <p className="text-sm text-gray-600">Mon-Fri, 8am-6pm CT</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center shrink-0">
-                      <MapPin className="text-brand" size={20} />
-                    </div>
-                    <div>
-                      <p className="font-medium text-sm">Based In</p>
-                      <p className="text-sm text-gray-600">Houston, Texas</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-100">
-                  <h3 className="font-semibold mb-2">Looking for a demo?</h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    The fastest way to see CraneCheck in action is to start a free trial.
-                    No credit card required.
-                  </p>
-                  <a
-                    href="https://app.cranecheck.co/sign-up"
-                    className="block text-center bg-brand text-white font-medium py-2.5 rounded-lg hover:bg-brand-dark transition-colors text-sm"
-                  >
-                    Start Free Trial
-                  </a>
-                </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
     </>

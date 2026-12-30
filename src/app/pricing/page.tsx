@@ -1,93 +1,144 @@
+import Link from "next/link";
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CTASection } from "@/components/cta-section";
-import { FAQSection } from "@/components/faq-section";
-import type { Metadata } from "next";
-import { PricingTiers } from "./pricing-tiers";
-import { ComparisonTable } from "./comparison-table";
-import { TrustBadges } from "./trust-badges";
+
+const DESCRIPTION = "CraneCheck is $79 a month for up to 5 cranes. Sign-ups aren't open yet.";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "CraneCheck pricing: 14-day free trial, then $199/mo for 5 cranes. $29/crane beyond that. All features included. Cheaper than one OSHA fine.",
+  description: DESCRIPTION,
   alternates: { canonical: "/pricing" },
+  openGraph: { title: "Pricing | CraneCheck", description: DESCRIPTION, url: "/pricing" },
 };
 
-const pricingFaqSchema = {
+const INCLUDED = [
+  "A form for each-shift, monthly and annual inspections, used in a phone or computer web browser.",
+  "A note is required when an item is marked with a deficiency.",
+  "Dated entries by crane, with a drawn signature on each entry.",
+  "A list of open deficiencies that can be assigned and marked resolved.",
+  "PDF export.",
+];
+
+const NOT_INCLUDED = [
+  "Photos attached to records.",
+  "Email, text or push notifications.",
+  "Phone apps from an app store. CraneCheck runs in the browser.",
+  "Connections to other software, or an API.",
+  "Single sign-on.",
+  "Records that lock once signed, with dated amendments.",
+  "Access-controlled file storage.",
+];
+
+const FAQ = [
+  {
+    q: "When do sign-ups open?",
+    a: "There's no date yet.",
+  },
+  {
+    q: "What if we run more than 5 cranes?",
+    a: "The plan covers up to 5 cranes. For more, use the contact page and tell us how many you run.",
+  },
+  {
+    q: "Does using CraneCheck meet the inspection rules for us?",
+    a: "No. CraneCheck is for recording inspections. Your competent or qualified person does the inspection and makes every call, and you are still responsible for the rules that apply to your equipment, including state rules and the manufacturer's requirements.",
+  },
+  {
+    q: "Is the checklist really free?",
+    a: "Yes. Open it, print it and use it. No email needed.",
+  },
+  {
+    q: "Does it work on a phone?",
+    a: "Yes, in the phone's web browser. There's no app to install.",
+  },
+];
+
+const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How long does it take to complete an inspection?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Most operators complete a full pre-shift inspection in under 3 minutes. That's faster than filling out a paper form — and the result is a timestamped, GPS-tagged, photo-documented digital record instead of a crumpled checklist.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What happens when an operator finds a deficiency?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "When an operator flags a deficiency, it is logged with photos, assigned for corrective action, and tracked through resolution. Safety directors get instant notifications.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I try CraneCheck before committing?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Absolutely. We offer a 14-day free trial with up to 3 cranes. No credit card required. You'll have access to every feature so you can see how CraneCheck works with your actual fleet and crew.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does pricing work?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "CraneCheck is $199/month (or $169/month on annual billing) which includes 5 cranes. Additional cranes are $29/crane/month. Every plan includes unlimited inspections, all features, and support. Enterprise pricing is available for fleets of 10+ cranes.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Will OSHA accept digital inspection records?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. OSHA requires that inspection records be maintained and available for review — they do not require paper. Digital records that include the inspector's name, date, equipment identification, and findings satisfy OSHA's documentation requirements. In fact, digital records are often preferred by OSHA inspectors because they're organized and searchable.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I get my team started?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sign up for a free trial, add your cranes to the equipment registry, invite your operators, and they can start inspecting the same day. No training required — if they can use a smartphone, they can use CraneCheck.",
-      },
-    },
-  ],
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 export default function PricingPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Header />
       <main id="main-content">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema) }}
-        />
-        <div className="bg-gradient-to-br from-navy via-navy-light to-navy py-20 text-center px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Simple, Transparent Pricing</h1>
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            One plan. Everything included. Still cheaper than one OSHA fine.
-          </p>
-        </div>
-        <PricingTiers />
-        <ComparisonTable />
-        <TrustBadges />
-        <FAQSection />
-        <CTASection />
+        <section className="max-w-[860px] mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-12">
+          <div>
+            <h1 className="text-[2.4rem] md:text-[3rem] leading-[1.03]" style={{ fontStretch: "80%", fontWeight: 800 }}>
+              Pricing
+            </h1>
+            <p className="mt-4 text-[1.15rem] leading-snug max-w-[28rem]">
+              One plan. Sign-ups aren&apos;t open yet, so nothing can be bought today.
+            </p>
+          </div>
+
+          <div className="mt-8 border-[1.5px] border-ink">
+            <div className="h-[6px] bg-ink" aria-hidden="true" />
+            <div className="px-5 md:px-7 py-6 border-b-[1.5px] border-ink">
+              <h2 className="text-[1.3rem]">CraneCheck</h2>
+              <p className="mt-3">
+                <span className="tnum text-[3.6rem] leading-none" style={{ fontStretch: "78%", fontWeight: 800 }}>
+                  $79
+                </span>
+                <span className="ml-2 text-[1.1rem] font-semibold">a month for up to 5 cranes</span>
+              </p>
+              <p className="mt-3 font-semibold">Sign-ups aren&apos;t open yet.</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/#early-access" className="btn-quiet">
+                  Join the early access list
+                </Link>
+                <Link href="/checklist" className="btn-main">
+                  Get the free checklist
+                </Link>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2">
+              <div className="px-5 md:px-7 py-5 md:border-r border-rule">
+                <h3 className="text-[1.1rem]">Included today</h3>
+                <ul className="mt-2">
+                  {INCLUDED.map((i) => (
+                    <li key={i} className="py-2 border-b border-rule leading-snug">
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="px-5 md:px-7 py-5 bg-tint max-md:border-t border-rule">
+                <h3 className="text-[1.1rem]">Not included yet</h3>
+                <ul className="mt-2">
+                  {NOT_INCLUDED.map((i) => (
+                    <li key={i} className="py-2 border-b border-rule leading-snug">
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq-heading" className="border-t-[1.5px] border-ink">
+          <div className="max-w-[860px] mx-auto px-4 md:px-6 py-12 md:py-16">
+            <h2 id="faq-heading" className="text-[1.8rem] md:text-[2.1rem]">
+              Questions
+            </h2>
+            <dl className="mt-6 border-t-[1.5px] border-ink">
+              {FAQ.map((f) => (
+                <div key={f.q} className="py-5 border-b border-rule grid md:grid-cols-[0.9fr_1.1fr] gap-2 md:gap-8">
+                  <dt className="font-semibold text-[1.08rem] leading-snug">{f.q}</dt>
+                  <dd className="leading-snug">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

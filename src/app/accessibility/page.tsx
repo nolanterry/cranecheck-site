@@ -1,80 +1,71 @@
+import Link from "next/link";
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Accessibility Statement",
-  description: "CraneCheck is committed to ensuring digital accessibility for people with disabilities. We continually improve the user experience for everyone.",
+  title: "Accessibility",
+  description: "What has been checked on the CraneCheck website for accessibility, and what hasn't.",
   alternates: { canonical: "/accessibility" },
 };
+
+const CHECKED = [
+  "They can be used with a keyboard, with a visible focus outline and a link to skip to the content.",
+  "Body text and buttons meet a contrast ratio of at least 4.5:1.",
+  "Buttons, menu items and form fields are at least 44 pixels tall.",
+  "They don't scroll sideways at 390, 768 or 1280 pixels wide.",
+  "Form fields have labels, and errors are named next to the field.",
+  "Nothing on them animates on scroll.",
+];
+
+const NOT_CHECKED = [
+  "Testing with screen readers or speech recognition software.",
+  "A review by an outside accessibility specialist.",
+  "Pages that aren't linked from the menu or footer.",
+];
 
 export default function AccessibilityPage() {
   return (
     <>
       <Header />
-      <main id="main-content" className="py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-4">
-          <h1 className="text-3xl font-bold text-gray-900 mb-8">Accessibility Statement</h1>
-          <div className="prose prose-gray max-w-none space-y-6">
-            <p className="text-gray-600 leading-relaxed">
-              CraneCheck is committed to ensuring digital accessibility for people with disabilities.
-              We are continually improving the user experience for everyone and applying the relevant
-              accessibility standards.
-            </p>
+      <main id="main-content" className="max-w-[760px] mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-16">
+        <h1 className="text-[2.4rem] md:text-[3rem] leading-[1.03]" style={{ fontStretch: "80%", fontWeight: 800 }}>
+          Accessibility
+        </h1>
+        <p className="mt-4 text-[1.12rem] leading-snug">
+          The aim is for this website to meet the{" "}
+          <a href="https://www.w3.org/TR/WCAG21/" className="link" target="_blank" rel="noopener noreferrer">
+            Web Content Accessibility Guidelines 2.1
+          </a>{" "}
+          at level AA. This page says what has been checked so far. It was last updated on Dec 30, 2026.
+        </p>
 
-            <h2 className="text-xl font-semibold text-gray-900 mt-8">Conformance Status</h2>
-            <p className="text-gray-600 leading-relaxed">
-              We aim to conform to the{" "}
-              <a href="https://www.w3.org/TR/WCAG21/" className="text-brand hover:underline" target="_blank" rel="noopener noreferrer">
-                Web Content Accessibility Guidelines (WCAG) 2.1
-              </a>{" "}
-              at Level AA. These guidelines explain how to make web content more accessible to people
-              with a wide array of disabilities.
-            </p>
+        <h2 className="mt-10 text-[1.4rem]">Checked</h2>
+        <p className="mt-2 leading-snug">
+          On the pages linked from the menu and footer, and on the guides:
+        </p>
+        <ul className="mt-3 border-t-[1.5px] border-ink">
+          {CHECKED.map((c) => (
+            <li key={c} className="py-3 border-b border-rule leading-snug">
+              {c}
+            </li>
+          ))}
+        </ul>
 
-            <h2 className="text-xl font-semibold text-gray-900 mt-8">Measures Taken</h2>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li>Skip navigation links for keyboard users</li>
-              <li>Visible focus indicators on all interactive elements</li>
-              <li>Proper heading hierarchy throughout all pages</li>
-              <li>ARIA landmarks and labels for screen reader navigation</li>
-              <li>Semantic HTML elements (nav, main, footer, article)</li>
-              <li>Form fields with associated labels and required field indicators</li>
-              <li>Sufficient color contrast ratios (4.5:1 minimum for text)</li>
-              <li>Reduced motion support for users who prefer less animation</li>
-              <li>Responsive design that works across all screen sizes</li>
-              <li>Alt text on all informative images</li>
-            </ul>
+        <h2 className="mt-10 text-[1.4rem]">Not checked yet</h2>
+        <ul className="mt-3 border-t-[1.5px] border-ink">
+          {NOT_CHECKED.map((c) => (
+            <li key={c} className="py-3 border-b border-rule leading-snug">
+              {c}
+            </li>
+          ))}
+        </ul>
 
-            <h2 className="text-xl font-semibold text-gray-900 mt-8">Feedback</h2>
-            <p className="text-gray-600 leading-relaxed">
-              We welcome your feedback on the accessibility of CraneCheck. If you encounter
-              accessibility barriers, please let us know:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li>Email: <a href="mailto:support@cranecheck.co" className="text-brand hover:underline">support@cranecheck.co</a></li>
-              <li>Contact form: <a href="/contact" className="text-brand hover:underline">cranecheck.co/contact</a></li>
-            </ul>
-            <p className="text-gray-600 leading-relaxed">
-              We try to respond to accessibility feedback within 2 business days.
-            </p>
-
-            <h2 className="text-xl font-semibold text-gray-900 mt-8">Compatibility</h2>
-            <p className="text-gray-600 leading-relaxed">
-              CraneCheck is designed to be compatible with the following assistive technologies:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li>Screen readers (VoiceOver, NVDA, JAWS)</li>
-              <li>Screen magnification software</li>
-              <li>Speech recognition software</li>
-              <li>Keyboard-only navigation</li>
-            </ul>
-
-            <p className="text-sm text-gray-400 mt-12">
-              This statement was last updated on March 19, 2026.
-            </p>
-          </div>
-        </div>
+        <h2 className="mt-10 text-[1.4rem]">Telling us about a problem</h2>
+        <p className="mt-3 leading-snug">
+          The <Link href="/contact" className="link">contact form</Link> isn&apos;t connected yet, so there is no way to
+          send a message from this site today. This page will say how once there is.
+        </p>
       </main>
       <Footer />
     </>

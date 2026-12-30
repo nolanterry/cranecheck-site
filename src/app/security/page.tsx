@@ -1,88 +1,32 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CTASection } from "@/components/cta-section";
-import type { Metadata } from "next";
-import { Shield, Lock, Server, Eye, FileCheck, AlertTriangle, Users, Database, CheckCircle, Globe } from "lucide-react";
-import Link from "next/link";
+
+const AS_OF = "Dec 30, 2026";
+const DESCRIPTION =
+  "How CraneCheck handles inspection records today: which services the app uses, what this website collects, and what isn't done yet. CraneCheck is a preview product.";
 
 export const metadata: Metadata = {
-  title: "Security — CraneCheck",
-  description:
-    "CraneCheck security practices — how we protect your crane inspection data.",
+  title: "How your records are handled",
+  description: DESCRIPTION,
   alternates: { canonical: "/security" },
-  openGraph: {
-    title: "Security | CraneCheck",
-    description: "Enterprise-grade security for crane inspection compliance data.",
-    url: "https://cranecheck.co/security",
-  },
+  openGraph: { title: "How your records are handled | CraneCheck", description: DESCRIPTION, url: "/security" },
 };
 
-const SECURITY_FEATURES = [
-  {
-    icon: Lock,
-    title: "Encryption at Rest & In Transit",
-    description:
-      "All data is encrypted using AES-256 at rest and TLS 1.3 in transit.",
-  },
-  {
-    icon: Server,
-    title: "Cloud Infrastructure",
-    description:
-      "Hosted on Vercel and Neon (PostgreSQL) with automatic failover, daily backups, and point-in-time recovery.",
-  },
-  {
-    icon: Users,
-    title: "Authentication & Access Control",
-    description:
-      "Powered by Clerk with multi-factor authentication (MFA), SSO support, session management, and role-based access controls. Every API request is authenticated and authorized.",
-  },
-  {
-    icon: Eye,
-    title: "Audit Logging",
-    description:
-      "Every inspection record change, user login, and data export is logged with timestamps, user IDs, and IP addresses. Full audit trail for OSHA compliance reviews.",
-  },
-  {
-    icon: Database,
-    title: "Data Isolation",
-    description:
-      "Tenant data is logically isolated at the database level. Your crane inspection records, equipment data, and company information are never accessible to other organizations.",
-  },
-  {
-    icon: AlertTriangle,
-    title: "Incident Response",
-    description:
-      "Documented escalation procedures. Security incidents are communicated via email and our /status page within 4 hours of detection.",
-  },
+const APP_SERVICES = [
+  { what: "Sign-in", how: "Clerk handles accounts and sign-in." },
+  { what: "Inspection records", how: "Stored in a Postgres database hosted by Neon." },
+  { what: "Signature images and files", how: "Stored in Vercel Blob." },
+  { what: "Payments", how: "Stripe, when sign-ups open." },
+  { what: "Error reports", how: "Sent to Sentry." },
+  { what: "Product usage", how: "Sent to PostHog." },
 ];
 
-const COMPLIANCE_ITEMS = [
-  {
-    title: "OSHA 29 CFR 1926.1412",
-    description:
-      "Inspection records are retained for the life of the equipment plus 3 years, exceeding federal minimums.",
-  },
-  {
-    title: "ANSI/ASME B30 Standards",
-    description:
-      "Our inspection checklists and data models align with ANSI/ASME B30 series standards for cranes, derricks, hoists, and rigging equipment.",
-  },
-  {
-    title: "GDPR & CCPA",
-    description:
-      "Full compliance with GDPR and CCPA data protection regulations. Users can export or delete their data at any time via account settings or by contacting support.",
-  },
-];
-
-const DATA_PRACTICES = [
-  "Inspection photos are stored in encrypted cloud storage with geo-redundant replication",
-  "Database backups run every 6 hours with 30-day retention",
-  "Point-in-time recovery available for the last 7 days",
-  "Data export available in CSV, PDF, and JSON formats on request",
-  "Account deletion permanently removes all data within 30 days",
-  "No inspection data is used for model training or shared with third parties",
-  "Stripe handles all payment processing — we never store credit card numbers",
-  "Third-party vendors undergo security review before integration",
+const NOT_DONE = [
+  "Records that lock once signed. A completed record can still be changed, and changes aren't logged yet.",
+  "Access-controlled file storage for signature images and files.",
+  "A way to delete an account or its records from inside the app.",
 ];
 
 export default function SecurityPage() {
@@ -90,124 +34,103 @@ export default function SecurityPage() {
     <>
       <Header />
       <main id="main-content">
-        {/* Hero */}
-        <section className="bg-gray-900 text-white py-20">
-          <div className="max-w-6xl mx-auto px-4 text-center">
-            <div className="inline-flex items-center gap-2 bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-sm font-medium mb-6">
-              <Shield className="w-4 h-4" />
-              Enterprise-Grade Security
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Your Crane Inspection Data,{" "}
-              <span className="text-orange-500">Protected</span>
+        <section className="max-w-[1200px] mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-10 grid gap-8 lg:grid-cols-[1fr_1fr] items-end">
+          <div>
+            <h1 className="text-[2.3rem] md:text-[3rem] leading-[1.03]" style={{ fontStretch: "80%", fontWeight: 800 }}>
+              How your records are handled
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              CraneCheck secures your inspection records, compliance documentation, and equipment data.
+          </div>
+          <div className="border-l-[3px] border-ink pl-4">
+            <p className="text-[1.12rem] leading-snug font-semibold">CraneCheck is a preview product.</p>
+            <p className="mt-2 leading-snug">
+              Sign-ups aren&apos;t open. This page describes what the code does as of{" "}
+              <span className="tnum">{AS_OF}</span>, and it will change before sign-ups open.
             </p>
           </div>
         </section>
 
-        {/* Security Features Grid */}
-        <section className="py-20 bg-white">
-          <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-4">How We Protect Your Data</h2>
-            <p className="text-gray-600 text-center max-w-2xl mx-auto mb-12">
-              Security isn&apos;t an afterthought — it&apos;s built into every layer of CraneCheck.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {SECURITY_FEATURES.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow"
-                >
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-orange-600" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
-                </div>
-              ))}
+        <section aria-labelledby="site-heading" className="border-t-[1.5px] border-ink">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 grid gap-6 lg:grid-cols-[0.6fr_1.4fr]">
+            <h2 id="site-heading" className="text-[1.5rem] md:text-[1.7rem] leading-tight">
+              This website
+            </h2>
+            <ul className="text-[1.06rem]">
+              <li className="py-3 border-b border-rule leading-snug">It sets no tracking or analytics cookies and loads no analytics scripts.</li>
+              <li className="py-3 border-b border-rule leading-snug">
+                Its forms aren&apos;t connected yet. Nothing you type in them is sent or stored.
+              </li>
+              <li className="py-3 border-b border-rule leading-snug">It is hosted on Vercel.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="app-heading" className="bg-tint border-y border-rule">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 grid gap-6 lg:grid-cols-[0.6fr_1.4fr]">
+            <div>
+              <h2 id="app-heading" className="text-[1.5rem] md:text-[1.7rem] leading-tight">
+                The CraneCheck app
+              </h2>
+              <p className="mt-2 text-ink-muted leading-snug">The outside services the app&apos;s code uses.</p>
             </div>
-          </div>
-        </section>
-
-        {/* Compliance */}
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-4">Compliance & Certifications</h2>
-            <p className="text-gray-600 text-center max-w-2xl mx-auto mb-12">
-              Built for the construction industry&apos;s most demanding compliance requirements.
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              {COMPLIANCE_ITEMS.map((item) => (
-                <div key={item.title} className="bg-white rounded-xl p-6 border border-gray-200">
-                  <div className="flex items-start gap-3">
-                    <FileCheck className="w-6 h-6 text-orange-600 mt-1 flex-shrink-0" />
-                    <div>
-                      <h3 className="font-semibold mb-2">{item.title}</h3>
-                      <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Data Practices */}
-        <section className="py-20 bg-white">
-          <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-4">Data Handling Practices</h2>
-            <p className="text-gray-600 text-center max-w-2xl mx-auto mb-12">
-              Transparency in how we store, process, and protect your information.
-            </p>
-            <div className="max-w-3xl mx-auto">
-              <ul className="space-y-4">
-                {DATA_PRACTICES.map((practice, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">{practice}</span>
-                  </li>
+            <table className="w-full border-collapse bg-white text-[1.02rem]">
+              <caption className="sr-only">Services used by the CraneCheck app</caption>
+              <thead>
+                <tr className="bg-ink text-white text-left">
+                  <th scope="col" className="px-3 py-2 font-semibold w-[38%]">What</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">Where it goes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {APP_SERVICES.map((s, i) => (
+                  <tr key={s.what} className={`border-b border-rule align-top ${i % 2 === 1 ? "bg-tint" : ""}`}>
+                    <th scope="row" className="text-left px-3 py-2.5 font-semibold">
+                      {s.what}
+                    </th>
+                    <td className="px-3 py-2.5 leading-snug">{s.how}</td>
+                  </tr>
                 ))}
-              </ul>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="notyet-heading">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 grid gap-6 lg:grid-cols-[0.6fr_1.4fr]">
+            <h2 id="notyet-heading" className="text-[1.5rem] md:text-[1.7rem] leading-tight">
+              Not done yet
+            </h2>
+            <ul className="text-[1.06rem]">
+              {NOT_DONE.map((n) => (
+                <li key={n} className="py-3 border-b border-rule leading-snug">
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="border-t-[1.5px] border-ink">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 grid gap-6 lg:grid-cols-[0.6fr_1.4fr]">
+            <h2 className="text-[1.5rem] md:text-[1.7rem] leading-tight">What this page doesn&apos;t say</h2>
+            <div className="text-[1.06rem] leading-snug max-w-[44rem]">
+              <p>
+                This page makes no claim about certifications, outside reviews, uptime or backups. It only lists what can
+                be seen in the code today.
+              </p>
+              <p className="mt-3">
+                Questions? Use the{" "}
+                <Link href="/contact" className="link">
+                  contact page
+                </Link>
+                . The{" "}
+                <Link href="/privacy" className="link">
+                  privacy policy
+                </Link>{" "}
+                is a separate document.
+              </p>
             </div>
           </div>
         </section>
-
-        {/* Responsible Disclosure */}
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <Globe className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-            <h2 className="text-3xl font-bold mb-4">Responsible Disclosure</h2>
-            <p className="text-gray-600 mb-6">
-              Found a security vulnerability? We take all reports seriously. Please email us at{" "}
-              <a href="mailto:security@cranecheck.co" className="text-orange-600 font-medium hover:underline">
-                security@cranecheck.co
-              </a>{" "}
-              with details. We&apos;ll acknowledge receipt within 24 hours and provide a resolution timeline within 72 hours.
-            </p>
-            <p className="text-gray-500 text-sm">
-              Please do not publicly disclose vulnerabilities until we&apos;ve had a chance to address them.
-            </p>
-          </div>
-        </section>
-
-        <CTASection />
-
-        {/* BreadcrumbList Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://cranecheck.co" },
-                { "@type": "ListItem", position: 2, name: "Security", item: "https://cranecheck.co/security" },
-              ],
-            }),
-          }}
-        />
       </main>
       <Footer />
     </>

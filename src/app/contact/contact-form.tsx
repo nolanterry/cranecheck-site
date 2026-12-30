@@ -1,97 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { EMAIL_RE, NOT_CONNECTED, useLocalForm } from "@/components/forms/use-form";
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const { values, errors, submitted, set, onSubmit, formRef } = useLocalForm(
+    { name: "", email: "", company: "", message: "" },
+    (v) => ({
+      name: v.name.trim() ? undefined : "Enter your name.",
+      email: !v.email.trim()
+        ? "Enter your work email."
+        : !EMAIL_RE.test(v.email.trim())
+          ? "Enter an email address like name@company.com."
+          : undefined,
+      message: !v.message.trim()
+        ? "Write a message."
+        : v.message.trim().length < 10
+          ? "Write a few more words, at least 10 characters."
+          : undefined,
+    }),
+  );
 
-  if (submitted) {
-    return (
-      <div className="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
-        <h3 className="text-lg font-semibold text-green-800 mb-2">Message Sent</h3>
-        <p className="text-green-700">
-          Thanks for reaching out. We&apos;ll get back to you within one business day.
+  const field = (
+    name: "name" | "email" | "company",
+    label: string,
+    opts: { type?: string; autoComplete?: string; optional?: boolean } = {},
+  ) => (
+    <div>
+      <label htmlFor={`contact-${name}`} className="field-label">
+        {label}
+        {opts.optional && <span className="font-normal text-ink-muted"> (optional)</span>}
+      </label>
+      <input
+        id={`contact-${name}`}
+        name={name}
+        type={opts.type ?? "text"}
+        autoComplete={opts.autoComplete}
+        value={values[name]}
+        onChange={set(name)}
+        aria-invalid={errors[name] ? true : undefined}
+        aria-describedby={errors[name] ? `contact-${name}-error` : undefined}
+        className="field-input"
+      />
+      {errors[name] && (
+        <p id={`contact-${name}-error`} className="field-error">
+          {errors[name]}
         </p>
-      </div>
-    );
-  }
+      )}
+    </div>
+  );
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSubmitted(true);
-      }}
-      className="space-y-5"
-    >
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1.5">
-            Name
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required
-            aria-required="true"
-            autoComplete="name"
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors"
-            placeholder="John Smith"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
-            Email
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            aria-required="true"
-            autoComplete="email"
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors"
-            placeholder="john@company.com"
-          />
-        </div>
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Contact" className="grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        {field("name", "Name", { autoComplete: "name" })}
+        {field("email", "Work email", { type: "email", autoComplete: "email" })}
       </div>
-
+      {field("company", "Company", { autoComplete: "organization", optional: true })}
       <div>
-        <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-1.5">
-          Company
-        </label>
-        <input
-          type="text"
-          id="company"
-          name="company"
-          autoComplete="organization"
-          className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors"
-          placeholder="Your crane company name"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1.5">
+        <label htmlFor="contact-message" className="field-label">
           Message
         </label>
         <textarea
-          id="message"
+          id="contact-message"
           name="message"
-          required
-            aria-required="true"
-          rows={5}
-          className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors resize-none"
-          placeholder="How can we help?"
+          rows={6}
+          value={values.message}
+          onChange={set("message")}
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
+          className="field-input resize-y"
         />
+        {errors.message && (
+          <p id="contact-message-error" className="field-error">
+            {errors.message}
+          </p>
+        )}
       </div>
-
-      <button
-        type="submit"
-        className="bg-brand text-white font-medium px-8 py-3 rounded-lg hover:bg-brand-dark transition-colors"
+      <div>
+        <button type="submit" className="btn-quiet">
+          Send message
+        </button>
+      </div>
+      <p
+        role="status"
+        aria-live="polite"
+        className={submitted ? "border-l-[3px] border-ink bg-tint pl-3 pr-3 py-3 font-semibold text-[1.05rem]" : "sr-only"}
       >
-        Send Message
-      </button>
+        {submitted ? NOT_CONNECTED : ""}
+      </p>
     </form>
   );
 }
