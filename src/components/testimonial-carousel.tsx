@@ -13,9 +13,9 @@ const HIGHLIGHTS = [
   },
   {
     icon: ShieldCheck,
-    title: "Built-In OSHA Compliance",
+    title: "OSHA Inspection Checklists",
     description:
-      "Every checklist maps to 29 CFR 1926 Subpart CC. Wire rope, pre-shift, monthly, and annual inspections — all covered.",
+      "Checklists structured around 29 CFR 1926 Subpart CC. Wire rope, pre-shift, monthly, and annual inspections — all covered.",
   },
   {
     icon: BarChart3,

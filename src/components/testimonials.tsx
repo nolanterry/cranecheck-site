@@ -15,7 +15,7 @@ const BENEFITS = [
     icon: Clock,
     title: "Faster Inspections",
     description:
-      "Pre-built checklists mapped to 29 CFR 1926 let operators complete inspections in minutes instead of wrestling with paper forms.",
+      "Pre-built checklists structured around 29 CFR 1926 let operators complete inspections in minutes instead of wrestling with paper forms.",
   },
   {
     icon: FileSearch,

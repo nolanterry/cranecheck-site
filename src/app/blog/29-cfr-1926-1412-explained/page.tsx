@@ -497,11 +497,11 @@ export default function BlogPost() {
               inspection period.
             </p>
 
-            <h2>How CraneCheck Maps to Each Subsection</h2>
+            <h2>How CraneCheck Is Structured Around Each Subsection</h2>
             <p>
               CraneCheck was built specifically to help crane operators,
               mechanics, and safety managers comply with every tier of 29 CFR
-              1926.1412. Here is how the platform maps to each requirement:
+              1926.1412. Here is how the platform is structured around each requirement:
             </p>
             <ul>
               <li>
@@ -514,7 +514,7 @@ export default function BlogPost() {
               <li>
                 <strong>Monthly inspections (e)</strong> — The monthly inspection
                 template includes all required items, captures the inspector&apos;s
-                digital signature, and generates a compliant record that is
+                digital signature, and generates a record that is
                 retained indefinitely (well beyond the three-month minimum).
               </li>
               <li>
@@ -578,7 +578,7 @@ export default function BlogPost() {
               Stop Guessing. Start Complying.
             </h2>
             <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-              CraneCheck maps every inspection tier of 29 CFR 1926.1412 into a
+              CraneCheck organizes every inspection tier of 29 CFR 1926.1412 into a
               simple digital workflow. Shift, monthly, and annual inspections —
               all documented, all in one place.
             </p>

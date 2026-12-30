@@ -58,9 +58,9 @@ const SECURITY_FEATURES = [
 
 const COMPLIANCE_ITEMS = [
   {
-    title: "OSHA 29 CFR 1926.1412 Compliance",
+    title: "OSHA 29 CFR 1926.1412",
     description:
-      "CraneCheck is built to satisfy OSHA record retention and inspection documentation requirements. Inspection records are retained for the life of the equipment plus 3 years, exceeding federal minimums.",
+      "Inspection records are retained for the life of the equipment plus 3 years, exceeding federal minimums.",
   },
   {
     title: "ANSI/ASME B30 Standards",

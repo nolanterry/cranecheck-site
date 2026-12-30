@@ -221,7 +221,7 @@ export default function CraneInspectionSteelErectionPage() {
 
               <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
                 <h3 className="text-2xl font-bold text-white mb-3">Steel Erection Crane Inspections Made Simple</h3>
-                <p className="text-white/90 mb-6">CraneCheck provides pre-shift inspection checklists structured around Subpart R, multiple lift documentation templates, and critical lift planning tools &mdash; ensuring your steel erection crane operations meet every OSHA requirement.</p>
+                <p className="text-white/90 mb-6">CraneCheck provides pre-shift inspection checklists structured around Subpart R, multiple lift documentation templates, and critical lift planning tools.</p>
                 <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
               </div>
             </div>

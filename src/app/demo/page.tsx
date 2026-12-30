@@ -169,7 +169,7 @@ export default function DemoPage() {
               </div>
               <div>
                 <div className="text-3xl font-bold text-brand">29 CFR</div>
-                <p className="text-sm text-gray-600 mt-1">Subpart CC compliance built in</p>
+                <p className="text-sm text-gray-600 mt-1">Structured around Subpart CC</p>
               </div>
             </div>
           </div>
