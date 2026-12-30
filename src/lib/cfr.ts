@@ -184,106 +184,63 @@ export const RECORD_FIELDS = [
 
 export type InspectionKey = "each-shift" | "monthly" | "annual";
 
-export interface InspectionKind {
-  key: InspectionKey;
-  label: string;
-  section: string;
-  who: string;
-  whoPara: string;
-  written: string;
-  writtenPara: string;
-  keep: string;
-  keepPara: string;
-  /** Quote that sets the frequency */
-  when: string;
-  whenPara: string;
-  sampleItems: RuleItem[];
-}
-
-const pick = (list: RuleItem[], paras: string[]) =>
-  paras.map((p) => {
-    const found = list.find((i) => i.para === p);
-    if (!found) throw new Error(`Unknown paragraph ${p}`);
-    return found;
-  });
-
-export const INSPECTIONS: InspectionKind[] = [
-  {
-    key: "each-shift",
-    label: "Each shift",
-    section: "1926.1412(d)",
-    who: "A competent person.",
-    whoPara: "1926.1412(d)(1)",
-    written:
-      "Nothing. Paragraph (d) does not ask for the each-shift inspection to be written down. Your state, the manufacturer or your own company may.",
-    writtenPara: "1926.1412(d)",
-    keep: "No period is set in paragraph (d).",
-    keepPara: "1926.1412(d)",
-    when: "A competent person must begin a visual inspection prior to each shift the equipment will be used, which must be completed before or during that shift.",
-    whenPara: "1926.1412(d)(1)",
-    sampleItems: pick(SHIFT_ITEMS, ["(d)(1)(i)", "(d)(1)(v)", "(d)(1)(vii)", "(d)(1)(x)", "(d)(1)(xiv)"]),
-  },
-  {
-    key: "monthly",
-    label: "Monthly",
-    section: "1926.1412(e)",
-    who: "A competent person. The monthly inspection follows paragraph (d), the each-shift inspection.",
-    whoPara: "1926.1412(e)(1)",
-    written:
-      "The items checked and the results; the name and signature of the person who conducted the inspection; and the date.",
-    writtenPara: "1926.1412(e)(3)(i)",
-    keep: "At least 3 months.",
-    keepPara: "1926.1412(e)(3)(ii)",
-    when: "Each month the equipment is in service it must be inspected in accordance with paragraph (d) of this section (each shift).",
-    whenPara: "1926.1412(e)(1)",
-    sampleItems: pick(SHIFT_ITEMS, ["(d)(1)(iii)", "(d)(1)(iv)", "(d)(1)(vi)", "(d)(1)(ix)", "(d)(1)(xi)"]),
-  },
-  {
-    key: "annual",
-    label: "Annual",
-    section: "1926.1412(f)",
-    who: "A qualified person. The annual inspection covers the each-shift items, 21 more categories in (f)(2), and a functional test.",
-    whoPara: "1926.1412(f)(1)–(3)",
-    written:
-      "The items checked and the results; the name and signature of the person who conducted the inspection; and the date.",
-    writtenPara: "1926.1412(f)(7)",
-    keep: "At least 12 months.",
-    keepPara: "1926.1412(f)(7)",
-    when: "At least every 12 months the equipment must be inspected by a qualified person in accordance with paragraph (d) of this section (each shift)…",
-    whenPara: "1926.1412(f)(1)",
-    sampleItems: [
-      ...pick(ANNUAL_ITEMS, ["(f)(2)(ii)", "(f)(2)(iv)", "(f)(2)(xiv)", "(f)(2)(xvii)"]),
-      FUNCTIONAL_TEST,
-    ],
-  },
+export const INSPECTIONS: { key: InspectionKey; label: string }[] = [
+  { key: "each-shift", label: "Each shift" },
+  { key: "monthly", label: "Monthly" },
+  { key: "annual", label: "Annual" },
 ];
 
-/** Rows for the record-keeping table. */
+/** Rows for the record-keeping table. `when` quotes are word for word; the other cells summarise. */
 export const RECORD_ROWS = [
   {
     kind: "Each shift",
     rule: "1926.1412(d)",
+    when: [
+      {
+        quote:
+          "A competent person must begin a visual inspection prior to each shift the equipment will be used, which must be completed before or during that shift.",
+        para: "(d)(1)",
+      },
+    ],
     who: "Competent person",
-    record: "Not required by paragraph (d)",
+    record: "Not required by paragraph (d). Your state, the manufacturer or your own company may require one.",
     keep: "Not set",
   },
   {
     kind: "Monthly",
     rule: "1926.1412(e)",
-    who: "Competent person",
+    when: [
+      {
+        quote:
+          "Each month the equipment is in service it must be inspected in accordance with paragraph (d) of this section (each shift).",
+        para: "(e)(1)",
+      },
+    ],
+    who: "Competent person. Covers the each-shift items in paragraph (d)",
     record: "Items checked and results; name and signature of the person who conducted it; date",
     keep: "At least 3 months",
   },
   {
     kind: "Annual",
     rule: "1926.1412(f)",
-    who: "Qualified person",
+    when: [
+      {
+        quote:
+          "At least every 12 months the equipment must be inspected by a qualified person in accordance with paragraph (d) of this section (each shift)…",
+        para: "(f)(1)",
+      },
+    ],
+    who: "Qualified person. Covers the each-shift items, 21 more categories in (f)(2) and a functional test, (f)(3)",
     record: "Items checked and results; name and signature of the person who conducted it; date",
     keep: "At least 12 months",
   },
   {
     kind: "Overhead and gantry cranes",
-    rule: "1910.179(j)(2), (m)(1)",
+    rule: "1910.179(j) and (m)(1)",
+    when: [
+      { quote: "Frequent inspection—Daily to monthly intervals.", para: "(j)(1)(ii)(a)" },
+      { quote: "Periodic inspection—1 to 12-month intervals.", para: "(j)(1)(ii)(b)" },
+    ],
     who: "The rule says “the person who performed the inspection”",
     record:
       "Monthly certification records for hooks, hoist chains and running ropes: date, signature and an identifier",

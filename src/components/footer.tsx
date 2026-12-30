@@ -24,8 +24,8 @@ export function Footer() {
           <div className="max-w-md">
             <Logo className="text-white" />
             <p className="mt-4 text-[0.98rem] leading-relaxed text-[#dbe5f0]">
-              CraneCheck is for recording crane inspections. Your competent or qualified person does the
-              inspection and makes every call.
+              CraneCheck is a web app for logging each-shift, monthly and annual crane inspections. Your competent or
+              qualified person does the inspection and makes every call.
             </p>
           </div>
 
@@ -58,12 +58,6 @@ export function Footer() {
 
         <div className="mt-10 pt-5 border-t border-white/30 flex flex-col md:flex-row md:justify-between md:items-center gap-2 text-[0.9rem] text-[#c9d6e5]">
           <p className="tnum">&copy; {new Date().getFullYear()} CraneCheck</p>
-          <p>
-            Set in Archivo,{" "}
-            <a href="/fonts/archivo/OFL.txt" className="underline underline-offset-4 hover:text-white inline-flex items-center min-h-[44px]">
-              SIL Open Font License
-            </a>
-          </p>
         </div>
       </div>
     </footer>

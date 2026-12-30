@@ -2,10 +2,10 @@ import { SHIFT_ITEMS, firstSentence } from "@/lib/cfr";
 import { ResultBoxes, ResultHeads, type Result } from "@/components/record/result-boxes";
 
 
-const SAMPLE_RESULTS: Result[] = ["ok", "ok", "def", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "na", "ok"];
+const SAMPLE_RESULTS: Result[] = ["ok", "ok", "def", "ok", "ok"];
 
-/** Rows shown on narrow screens: items 1 to 5, which include the sample deficiency on item 3. */
-const MOBILE_ROWS = 5;
+/** Rows shown: items 1 to 5, which include the sample deficiency on item 3. */
+const SHOWN_ROWS = 5;
 
 const COVER = [
   { label: "Equipment", value: "Sample crane" },
@@ -18,12 +18,15 @@ export function SampleRecord() {
   return (
     <figure className="border-[1.5px] border-ink bg-white text-ink" aria-labelledby="sample-record-title">
       <div className="h-[10px] bg-safety" aria-hidden="true" />
-      <div className="flex items-start justify-between gap-3 px-4 md:px-5 pt-4 pb-3 border-b-[1.5px] border-ink">
+      <div className="flex max-sm:flex-col-reverse items-start justify-between gap-3 px-4 md:px-5 pt-4 pb-3 border-b-[1.5px] border-ink">
         <div>
           <p id="sample-record-title" className="type-form text-[1.25rem] md:text-[1.4rem] leading-tight">
             Monthly crane inspection record
           </p>
-          <p className="text-[0.85rem] text-ink-muted mt-0.5">Items from <span className="whitespace-nowrap">29 CFR 1926.1412(d)(1)</span>, inspected under (e)</p>
+          <p className="text-[0.85rem] text-ink-muted mt-0.5">
+            Items from <span className="whitespace-nowrap">29 CFR 1926.1412(d)(1)</span>, inspected monthly under{" "}
+            <span className="whitespace-nowrap">29 CFR 1926.1412(e)</span>
+          </p>
         </div>
         <span className="shrink-0 bg-ink text-white px-2.5 py-1 text-[0.85rem] font-bold uppercase tracking-wide" style={{ fontStretch: "85%" }}>
           Sample record
@@ -56,14 +59,14 @@ export function SampleRecord() {
       </div>
 
       <ol className="text-[0.9rem]">
-        {SHIFT_ITEMS.map((item, i) => {
+        {SHIFT_ITEMS.slice(0, SHOWN_ROWS).map((item, i) => {
           const result = SAMPLE_RESULTS[i];
           return (
             <li
               key={item.para}
               className={`grid grid-cols-[2rem_1fr] sm:grid-cols-[2rem_1fr_6.5rem_auto] gap-x-3 gap-y-1 px-4 md:px-5 py-2 border-b border-rule ${
                 i % 2 === 1 ? "bg-tint" : "bg-white"
-              } ${i >= MOBILE_ROWS ? "max-sm:hidden" : ""}`}
+              }`}
             >
               <span className="tnum font-semibold">{i + 1}.</span>
               <span className={`leading-snug ${result === "def" ? "font-semibold" : ""}`}>{firstSentence(item.text)}</span>
@@ -80,8 +83,8 @@ export function SampleRecord() {
             </li>
           );
         })}
-        <li className="sm:hidden px-4 py-2.5 border-b border-rule text-ink-muted">
-          Items {MOBILE_ROWS + 1} to {SHIFT_ITEMS.length} continue on the full form.
+        <li className="px-4 md:px-5 py-2.5 border-b border-rule text-ink-muted">
+          Items {SHOWN_ROWS + 1} to {SHIFT_ITEMS.length} continue on the full form.
         </li>
       </ol>
 

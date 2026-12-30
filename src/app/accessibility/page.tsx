@@ -66,6 +66,15 @@ export default function AccessibilityPage() {
           The <Link href="/contact" className="link">contact form</Link> isn&apos;t connected yet, so there is no way to
           send a message from this site today. This page will say how once there is.
         </p>
+
+        <h2 className="mt-10 text-[1.4rem]">Typeface</h2>
+        <p className="mt-3 leading-snug">
+          Set in Archivo, used under the{" "}
+          <a href="/fonts/archivo/OFL.txt" className="link">
+            SIL Open Font License
+          </a>
+          .
+        </p>
       </main>
       <Footer />
     </>

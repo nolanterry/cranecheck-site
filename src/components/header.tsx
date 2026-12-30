@@ -43,7 +43,7 @@ export function Header() {
             </Link>
           ))}
           <Link href="/checklist" className="btn-main ml-4 !min-h-[44px]">
-            Get the free checklist
+            Get the printable checklist
           </Link>
         </nav>
 
@@ -75,7 +75,7 @@ export function Header() {
             ))}
           </ul>
           <Link href="/checklist" onClick={() => setOpen(false)} className="btn-main w-full mt-4">
-            Get the free checklist
+            Get the printable checklist
           </Link>
         </nav>
       )}

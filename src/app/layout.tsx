@@ -8,7 +8,7 @@ export const viewport: Viewport = {
 };
 
 const DESCRIPTION =
-  "CraneCheck is for recording crane inspections. Your competent or qualified person does the inspection and makes every call. Free printable checklist for 29 CFR 1926.1412.";
+  "CraneCheck is a web app for logging each-shift, monthly and annual crane inspections. Your competent or qualified person does the inspection and makes every call. Free printable checklist for 29 CFR 1926.1412.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cranecheck.co"),
