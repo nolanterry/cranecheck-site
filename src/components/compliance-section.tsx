@@ -31,7 +31,7 @@ export function ComplianceSection() {
                 <span className="text-brand">not around them.</span>
               </h2>
               <p className="text-gray-600 mb-8">
-                Every CraneCheck template maps directly to OSHA&apos;s crane inspection standards.
+                Every CraneCheck template is structured around OSHA&apos;s crane inspection standards.
                 Your operators follow the checklist for each inspection.
               </p>
               <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-3">
