@@ -64,9 +64,8 @@ function SectionHead({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function ChecklistSheet({ kind, preview = false, id }: { kind: InspectionKey; preview?: boolean; id?: string }) {
+export function ChecklistSheet({ kind, id }: { kind: InspectionKey; id?: string }) {
   const s = SHEETS[kind];
-  const shiftRows = preview ? SHIFT_ITEMS.slice(0, 5) : SHIFT_ITEMS;
 
   let n = 0;
   return (
@@ -111,11 +110,11 @@ export function ChecklistSheet({ kind, preview = false, id }: { kind: Inspection
         </thead>
         <tbody className="max-sm:block">
           {kind === "annual" && <SectionHead>Part A. Each-shift items, (f)(1) and (d)(1)</SectionHead>}
-          {shiftRows.map((item, i) => {
+          {SHIFT_ITEMS.map((item, i) => {
             n += 1;
             return <Row key={item.para} n={`${n}.`} item={item} tint={i % 2 === 1} />;
           })}
-          {kind === "annual" && !preview && (
+          {kind === "annual" && (
             <>
               <SectionHead>Part B. Additional items, (f)(2)</SectionHead>
               {ANNUAL_ITEMS.map((item, i) => {
@@ -137,34 +136,26 @@ export function ChecklistSheet({ kind, preview = false, id }: { kind: Inspection
         </tbody>
       </table>
 
-      {preview ? (
-        <p className="px-4 md:px-5 py-3 text-ink-muted border-t border-rule">
-          Preview: the first {shiftRows.length} of {SHIFT_ITEMS.length} items.
+      <div className="def-block px-4 md:px-5 pt-4">
+        <p className="font-semibold">Deficiencies found, and what was done</p>
+        {[0, 1, 2, 3].map((k) => (
+          <div key={k} className="def-line h-8 border-b border-rule-strong" />
+        ))}
+      </div>
+      <div className="sign-block grid sm:grid-cols-[1.4fr_1.4fr_0.8fr] gap-x-5 gap-y-3 px-4 md:px-5 pt-5 pb-4">
+        {["Name of person who conducted the inspection", "Signature", "Date"].map((l) => (
+          <div key={l}>
+            <div className="sign-line h-9 border-b-[1.5px] border-ink" />
+            <p className="mt-1 text-[0.82rem] text-ink-muted">{l}</p>
+          </div>
+        ))}
+      </div>
+      <footer className="sheet-foot px-4 md:px-5 py-3 border-t-[1.5px] border-ink text-[0.8rem] leading-snug text-ink-muted">
+        <p className="text-ink">{GUIDE_NOTE}</p>
+        <p className="mt-1 tnum">
+          Item text from 29 CFR 1926.1412, eCFR, checked {CHECKED_ON}. Blank form from cranecheck.co/checklist.
         </p>
-      ) : (
-        <>
-          <div className="def-block px-4 md:px-5 pt-4">
-            <p className="font-semibold">Deficiencies found, and what was done</p>
-            {[0, 1, 2, 3].map((k) => (
-              <div key={k} className="def-line h-8 border-b border-rule-strong" />
-            ))}
-          </div>
-          <div className="sign-block grid sm:grid-cols-[1.4fr_1.4fr_0.8fr] gap-x-5 gap-y-3 px-4 md:px-5 pt-5 pb-4">
-            {["Name of person who conducted the inspection", "Signature", "Date"].map((l) => (
-              <div key={l}>
-                <div className="sign-line h-9 border-b-[1.5px] border-ink" />
-                <p className="mt-1 text-[0.82rem] text-ink-muted">{l}</p>
-              </div>
-            ))}
-          </div>
-          <footer className="sheet-foot px-4 md:px-5 py-3 border-t-[1.5px] border-ink text-[0.8rem] leading-snug text-ink-muted">
-            <p className="text-ink">{GUIDE_NOTE}</p>
-            <p className="mt-1 tnum">
-              Item text from 29 CFR 1926.1412, eCFR, checked {CHECKED_ON}. Blank form from cranecheck.co/checklist.
-            </p>
-          </footer>
-        </>
-      )}
+      </footer>
     </article>
   );
 }

@@ -30,9 +30,9 @@ export function RecordsTable() {
                 { l: "Written record", v: r.record },
                 { l: "Keep it", v: r.keep },
               ].map((c) => (
-                <td key={c.l} className="px-3 py-2.5 leading-snug max-md:block max-md:py-1">
-                  <span className="md:hidden block text-[0.82rem] text-ink-muted">{c.l}</span>
-                  {c.v}
+                <td key={c.l} className="px-3 py-2.5 leading-snug max-md:grid max-md:grid-cols-[6.5rem_1fr] max-md:gap-x-3 max-md:py-1">
+                  <span className="md:hidden text-[0.82rem] text-ink-muted pt-0.5">{c.l}</span>
+                  <span>{c.v}</span>
                 </td>
               ))}
             </tr>

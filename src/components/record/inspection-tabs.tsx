@@ -4,6 +4,9 @@ import { useRef, useState } from "react";
 import { INSPECTIONS, firstSentence } from "@/lib/cfr";
 import { ResultBoxes } from "@/components/record/result-boxes";
 
+/** Sample items shown on narrow screens, to keep the home page short on a phone. */
+const PHONE_ITEMS = 3;
+
 export function InspectionTabs() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -88,7 +91,7 @@ export function InspectionTabs() {
               {k.sampleItems.map((item, i) => (
                 <li
                   key={item.para}
-                  className={`grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 px-4 md:px-6 py-2.5 border-t border-rule ${i % 2 === 0 ? "bg-tint" : ""}`}
+                  className={`grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 px-4 md:px-6 py-2.5 border-t border-rule ${i % 2 === 0 ? "bg-tint" : ""} ${i >= PHONE_ITEMS ? "max-sm:hidden" : ""}`}
                 >
                   <span className="leading-snug">{firstSentence(item.text)}</span>
                   <span className="row-span-2 self-start pt-0.5">

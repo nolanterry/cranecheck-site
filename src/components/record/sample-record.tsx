@@ -4,12 +4,12 @@ import { ResultBoxes, ResultHeads, type Result } from "@/components/record/resul
 
 const SAMPLE_RESULTS: Result[] = ["ok", "ok", "def", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "na", "ok"];
 
-/** Rows shown on narrow screens, so the first screen leads on to the next section. */
-const MOBILE_ROWS = 6;
+/** Rows shown on narrow screens: items 1 to 5, which include the sample deficiency on item 3. */
+const MOBILE_ROWS = 5;
 
 const COVER = [
   { label: "Equipment", value: "Sample crane" },
-  { label: "Unit no.", value: "Unit 12" },
+  { label: "Unit no.", value: "SAMPLE-12" },
   { label: "Serial no.", value: "SAMPLE-0012" },
   { label: "Month", value: "December 2026" },
 ];
@@ -25,10 +25,14 @@ export function SampleRecord() {
           </p>
           <p className="text-[0.85rem] text-ink-muted mt-0.5">Items from <span className="whitespace-nowrap">29 CFR 1926.1412(d)(1)</span>, inspected under (e)</p>
         </div>
-        <span className="shrink-0 border-[1.5px] border-ink px-2 py-1 text-[0.8rem] font-bold" style={{ fontStretch: "85%" }}>
+        <span className="shrink-0 bg-ink text-white px-2.5 py-1 text-[0.85rem] font-bold uppercase tracking-wide" style={{ fontStretch: "85%" }}>
           Sample record
         </span>
       </div>
+      <p className="px-4 md:px-5 py-2 border-b-[1.5px] border-ink bg-tint text-[0.88rem] leading-snug font-medium">
+        A made-up example. The crane, unit, serial number and results are invented, not taken from a real company&apos;s
+        records.
+      </p>
 
       <dl className="grid grid-cols-2 border-b-[1.5px] border-ink text-[0.9rem]">
         {COVER.map((f, i) => (
@@ -81,16 +85,17 @@ export function SampleRecord() {
         </li>
       </ol>
 
-      <div className="grid sm:grid-cols-[1.3fr_1.3fr_0.8fr] gap-x-4 gap-y-3 px-4 md:px-5 py-4 text-[0.82rem]">
-        {["Name of person who conducted the inspection", "Signature", "Date"].map((l) => (
-          <div key={l}>
+      <div className="grid grid-cols-[1.6fr_1fr] sm:grid-cols-[1.3fr_1.3fr_0.8fr] gap-x-4 gap-y-3 px-4 md:px-5 py-4 text-[0.82rem]">
+        {["Name of person who conducted the inspection", "Signature", "Date"].map((l, i) => (
+          <div key={l} className={i === 0 ? "max-sm:col-span-2" : ""}>
             <div className="h-7 border-b-[1.5px] border-ink" />
             <p className="mt-1 text-ink-muted">{l}</p>
           </div>
         ))}
       </div>
       <figcaption className="sr-only">
-        A sample monthly crane inspection record for a sample crane, Unit 12. One item is marked with a deficiency.
+        A made-up sample monthly crane inspection record for a sample crane, unit SAMPLE-12. One item is marked with a
+        deficiency.
       </figcaption>
     </figure>
   );

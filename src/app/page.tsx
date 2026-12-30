@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { SampleRecord } from "@/components/record/sample-record";
 import { InspectionTabs } from "@/components/record/inspection-tabs";
 import { RecordsTable } from "@/components/record/records-table";
-import { ChecklistSheet } from "@/components/record/checklist-sheet";
+import { ChecklistThumb } from "@/components/record/checklist-thumb";
 import { EarlyAccessForm } from "@/components/forms/early-access-form";
 import { POSTS } from "@/lib/blog-posts";
 import { MANUFACTURER_QUOTE } from "@/lib/cfr";
@@ -45,6 +45,9 @@ export default function Home() {
         {/* Hero: statement left, the sample record right and running past the first screen */}
         <section className="max-w-[1200px] mx-auto px-4 md:px-6 pt-10 md:pt-14 lg:pt-16 grid gap-10 lg:gap-14 lg:grid-cols-[0.82fr_1.18fr] items-start">
           <div className="lg:pt-6 lg:sticky lg:top-6">
+            <p className="mb-4 text-[1.08rem] font-semibold leading-snug border-l-[3px] border-ink pl-3">
+              For crane rental, rigging and lifting companies.
+            </p>
             <h1 className="text-[2.6rem] sm:text-[3.2rem] lg:text-[3.6rem] leading-[1.02]" style={{ fontStretch: "80%", fontWeight: 800 }}>
               Crane inspection records, kept in order.
             </h1>
@@ -70,8 +73,8 @@ export default function Home() {
         </section>
 
         {/* How it works: the form as a working piece */}
-        <section id="how-it-works" aria-labelledby="how-heading" className="mt-16 md:mt-20 bg-tint border-y border-rule scroll-mt-4">
-          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-12 md:py-16">
+        <section id="how-it-works" aria-labelledby="how-heading" className="mt-12 md:mt-20 bg-tint border-y border-rule scroll-mt-4">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-16">
             <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr] lg:items-end mb-8">
               <h2 id="how-heading" className="text-[2rem] md:text-[2.4rem] leading-[1.05]">
                 One form for each inspection
@@ -86,7 +89,7 @@ export default function Home() {
         </section>
 
         {/* Does and doesn't */}
-        <section aria-labelledby="scope-heading" className="max-w-[1200px] mx-auto px-4 md:px-6 py-14 md:py-20">
+        <section aria-labelledby="scope-heading" className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-20">
           <h2 id="scope-heading" className="text-[2.1rem] md:text-[2.8rem] leading-[1.03] max-w-[40rem]">
             What CraneCheck does, and what it doesn&apos;t
           </h2>
@@ -116,7 +119,7 @@ export default function Home() {
 
         {/* Record-keeping table */}
         <section aria-labelledby="records-heading" className="border-t-[1.5px] border-ink">
-          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-14 md:py-16 grid gap-8 lg:grid-cols-[0.62fr_1.38fr]">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-16 grid gap-8 lg:grid-cols-[0.62fr_1.38fr]">
             <div>
               <h2 id="records-heading" className="text-[1.75rem] md:text-[2rem] leading-[1.08]">
                 What the federal rules ask you to keep
@@ -135,66 +138,56 @@ export default function Home() {
 
         {/* Free checklist */}
         <section aria-labelledby="checklist-heading" className="bg-tint border-y border-rule">
-          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-14 md:py-16 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] items-start">
-            <div className="order-2 lg:order-1" aria-hidden="true">
-              <div className="pointer-events-none select-none">
-                <ChecklistSheet kind="monthly" preview />
-              </div>
-            </div>
-            <div className="order-1 lg:order-2 lg:pt-4">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-14 grid gap-8 md:grid-cols-[1fr_minmax(0,400px)] md:items-center">
+            <div className="max-w-[34rem]">
               <h2 id="checklist-heading" className="text-[1.9rem] md:text-[2.3rem] leading-[1.05]">
                 The free checklist
               </h2>
               <p className="mt-4 text-[1.08rem] leading-snug">
-                Three printable sheets for US Letter: each shift, monthly and annual. Every item is in the regulation&apos;s
-                own words with its paragraph number, blank result boxes, and lines for name, signature and date.
+                Printable each-shift, monthly and annual sheets for US Letter, with each item in the regulation&apos;s own
+                words. No email needed.
               </p>
-              <p className="mt-3 text-ink-muted">No email needed. Open it and print.</p>
               <Link href="/checklist" className="btn-main mt-6">
                 Get the free checklist
               </Link>
             </div>
+            <ChecklistThumb />
           </div>
         </section>
 
-        {/* Price */}
-        <section aria-labelledby="price-heading" className="max-w-[1200px] mx-auto px-4 md:px-6 py-14 md:py-16">
-          <div className="border-[1.5px] border-ink grid md:grid-cols-[auto_1fr_auto] md:items-center">
-            <h2 id="price-heading" className="sr-only">
-              Price
-            </h2>
-            <p className="px-5 md:px-8 py-6 md:border-r-[1.5px] border-ink max-md:border-b">
-              <span className="tnum block text-[3.4rem] leading-none" style={{ fontStretch: "78%", fontWeight: 800 }}>
-                $79
-              </span>
-              <span className="block mt-1 font-semibold">a month for up to 5 cranes</span>
-            </p>
-            <p className="px-5 md:px-8 py-5 text-[1.08rem] leading-snug">
-              Sign-ups aren&apos;t open yet. When they open, this is the price for up to 5 cranes.
-            </p>
-            <p className="px-5 md:px-8 pb-6 md:py-5">
-              <Link href="/pricing" className="link font-semibold inline-flex items-center min-h-[44px]">
-                Pricing details
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* Early access and guides */}
-        <section className="border-t-[1.5px] border-ink">
-          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-14 md:py-16 grid gap-12 lg:grid-cols-[1fr_1fr]">
-            <div id="early-access" className="scroll-mt-4 max-w-[30rem]">
-              <h2 id="early-access-heading" className="text-[1.75rem] md:text-[2rem] leading-[1.08]">
-                Join the early access list
+        {/* Price and early access, then guides */}
+        <section className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-16 grid gap-10 lg:grid-cols-[1fr_1fr] items-start">
+          <div id="early-access" className="scroll-mt-4 border-[1.5px] border-ink max-w-[34rem]" aria-labelledby="price-access-heading" role="region">
+            <div className="px-5 md:px-7 pt-6 pb-5 border-b-[1.5px] border-ink">
+              <h2 id="price-access-heading" className="sr-only">
+                Price and early access
               </h2>
-              <p className="mt-3 leading-snug">
+              <p>
+                <span className="tnum block text-[3.4rem] leading-none" style={{ fontStretch: "78%", fontWeight: 800 }}>
+                  $79
+                </span>
+                <span className="block mt-1 font-semibold">a month for up to 5 cranes</span>
+              </p>
+              <p className="mt-3 text-[1.08rem] leading-snug">
+                Sign-ups aren&apos;t open yet. When they open, this is the price for up to 5 cranes.
+              </p>
+              <p className="mt-1">
+                <Link href="/pricing" className="link font-semibold inline-flex items-center min-h-[44px]">
+                  Pricing details
+                </Link>
+              </p>
+            </div>
+            <div className="px-5 md:px-7 pt-5 pb-6">
+              <h3 id="early-access-heading" className="text-[1.4rem] leading-[1.1]">Join the early access list</h3>
+              <p className="mt-2 leading-snug">
                 Work email and the number of cranes you run. This form isn&apos;t connected yet, so for now nothing you
                 type is sent or stored.
               </p>
-              <div className="mt-6">
+              <div className="mt-5">
                 <EarlyAccessForm />
               </div>
             </div>
+          </div>
             <div>
               <h2 className="text-[1.4rem]">Guides</h2>
               <ul className="mt-3 border-t-[1.5px] border-ink">
@@ -212,7 +205,6 @@ export default function Home() {
                 </Link>
               </p>
             </div>
-          </div>
         </section>
       </main>
       <Footer />
