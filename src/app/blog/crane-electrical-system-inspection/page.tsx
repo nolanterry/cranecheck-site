@@ -1123,7 +1123,7 @@ export default function CraneElectricalSystemInspectionPage() {
               <p className="text-gray-300 mb-8 max-w-xl mx-auto">
                 CraneCheck streamlines limit switch tests, A2B verifications,
                 LMI calibration tracking, and grounding checks &mdash; all
-                linked to the specific crane asset with audit-ready reports
+                linked to the specific crane asset with reports
                 generated in seconds.
               </p>
               <a

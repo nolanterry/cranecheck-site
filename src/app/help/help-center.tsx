@@ -72,15 +72,11 @@ const CATEGORIES: Category[] = [
       },
       {
         q: "What happens when I find a deficiency?",
-        a: "Mark the item as 'Fail' and describe the deficiency. CraneCheck automatically creates a deficiency ticket, assigns a severity level (Critical — crane must be taken out of service, or Minor — can continue with monitoring), and notifies your safety director. Critical deficiencies trigger an automatic out-of-service flag until resolved.",
+        a: "Mark the item as 'Fail' and describe the deficiency. CraneCheck automatically creates a deficiency ticket, assigns a severity level (Critical — crane must be taken out of service, or Minor — can continue with monitoring), and notifies your safety director.",
       },
       {
         q: "Can I customize inspection checklists?",
         a: "Yes. Go to Settings → Checklists to add custom items to any inspection type. Many companies add items for site-specific requirements, manufacturer recommendations, or client contract requirements. The OSHA-required items cannot be removed (that's by design — it protects you).",
-      },
-      {
-        q: "How does offline mode work?",
-        a: "CraneCheck works offline on mobile. Start an inspection normally — if you lose signal, the app caches your progress locally. When connectivity returns, it syncs automatically. Photos are queued and uploaded in the background. You'll see a sync indicator in the top bar.",
       },
     ],
   },
@@ -95,7 +91,7 @@ const CATEGORIES: Category[] = [
       },
       {
         q: "How do I resolve a deficiency?",
-        a: "Open the deficiency, describe the corrective action taken, add photos of the repair, and mark as resolved. CraneCheck logs who resolved it, when, and what was done — creating the audit trail OSHA requires. For critical deficiencies, resolving the issue automatically clears the out-of-service flag.",
+        a: "Open the deficiency, describe the corrective action taken, add photos of the repair, and mark as resolved. CraneCheck logs who resolved it, when, and what was done — creating the audit trail OSHA requires.",
       },
       {
         q: "Can I assign deficiencies to specific team members?",
@@ -110,7 +106,7 @@ const CATEGORIES: Category[] = [
   {
     title: "Reports & Compliance",
     icon: <FileText size={22} />,
-    description: "Generate PDF reports, prepare for audits, and stay OSHA-compliant.",
+    description: "Generate PDF reports and prepare for audits.",
     articles: [
       {
         q: "How do I generate an inspection report?",

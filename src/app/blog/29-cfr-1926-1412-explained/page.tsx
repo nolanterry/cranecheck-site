@@ -580,7 +580,7 @@ export default function BlogPost() {
             <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
               CraneCheck maps every inspection tier of 29 CFR 1926.1412 into a
               simple digital workflow. Shift, monthly, and annual inspections —
-              all documented, all audit-ready, all in one place.
+              all documented, all in one place.
             </p>
             <a
               href="https://app.cranecheck.co/sign-up"

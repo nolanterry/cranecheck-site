@@ -60,7 +60,7 @@ const steps = [
     title: "Assign inspectors",
     description: "Invite your crane operators and maintenance crew. Each gets mobile access to perform inspections on assigned equipment.",
     time: "2 min",
-    tip: "Operators can download the mobile app while you finish setup. Everything syncs automatically."
+    tip: "Operators can download the mobile app while you finish setup."
   },
   {
     number: 5,
@@ -71,7 +71,7 @@ const steps = [
   },
   {
     number: 6,
-    title: "Generate audit-ready reports",
+    title: "Generate PDF reports",
     description: "View your completed inspection and export a PDF report. This is what you'll show OSHA during audits.",
     time: "1 min",
     tip: "Reports include GPS timestamps, photos, and digital signatures—everything OSHA requires."
@@ -119,7 +119,7 @@ export default function GettingStartedPage() {
               Get Started with CraneCheck in Minutes
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Follow this step-by-step guide to set up your OSHA-compliant digital crane inspection system and complete your first inspection.
+              Follow this step-by-step guide to set up your digital crane inspection records, structured around 29 CFR 1926.1412, and complete your first inspection.
             </p>
           </div>
         </section>

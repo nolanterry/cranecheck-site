@@ -29,14 +29,13 @@ const FEATURES: Feature[] = [
     icon: ClipboardCheck,
     title: "Inspection Flow",
     subtitle: "Pre-shift inspections in under 3 minutes",
-    desc: "Operators select their crane, and CraneCheck loads the correct OSHA-compliant checklist for that crane type. They tap through each checkpoint, snap photos of any issues, and submit. The entire flow takes less than 3 minutes — faster than paper.",
+    desc: "Operators select their crane, and CraneCheck loads the checklist for that crane type, structured around OSHA requirements. They tap through each checkpoint, snap photos of any issues, and submit. The entire flow takes less than 3 minutes — faster than paper.",
     bullets: [
       "Crane-type-specific templates (mobile, tower, overhead, crawler)",
       "29 CFR 1926.1412(d) shift inspection checkpoints",
       "Monthly and annual inspection templates",
       "Digital signature capture",
       "Timestamped, GPS-tagged submission",
-      "Works fully offline — syncs when connected",
     ],
   },
   {
@@ -57,10 +56,9 @@ const FEATURES: Feature[] = [
     icon: AlertCircle,
     title: "Deficiency Lifecycle",
     subtitle: "From flagged to fixed — nothing falls through the cracks",
-    desc: "When an operator flags a deficiency, the system kicks into action. Critical issues auto-lock the crane from operation. The deficiency is assigned, tracked through corrective action, verified, and closed — with a complete audit trail.",
+    desc: "When an operator flags a deficiency, the system kicks into action. The deficiency is assigned, tracked through corrective action, verified, and closed — with a complete audit trail.",
     bullets: [
       "Severity classification (critical, major, minor)",
-      "Critical deficiencies auto-lock crane operation",
       "Photo evidence required for deficiency documentation",
       "Corrective action assignment and tracking",
       "Resolution verification with photo proof",
@@ -70,7 +68,7 @@ const FEATURES: Feature[] = [
   {
     icon: FileText,
     title: "Reporting & Compliance",
-    subtitle: "One-click OSHA-ready documentation",
+    subtitle: "One-click PDF documentation",
     desc: "Generate professional PDF inspection reports with a single tap. Every report includes inspector name, date, equipment identification, findings, photos, and digital signature — exactly what OSHA wants to see during an audit.",
     bullets: [
       "PDF reports with all OSHA-required fields",
@@ -99,12 +97,11 @@ const FEATURES: Feature[] = [
     icon: Smartphone,
     title: "Mobile-First Design",
     subtitle: "Built for the jobsite, not the office",
-    desc: "CraneCheck is designed for construction workers on active jobsites. Large tap targets for gloved hands, high-contrast display for bright sun, offline capability for areas without cell service. It works on any smartphone — no special hardware needed.",
+    desc: "CraneCheck is designed for construction workers on active jobsites. Large tap targets for gloved hands, high-contrast display for bright sun. It works on any smartphone — no special hardware needed.",
     bullets: [
       "Works on iOS and Android — any modern smartphone",
       "Large touch targets designed for gloved hands",
       "High-contrast UI for outdoor visibility",
-      "Full offline functionality — syncs automatically",
       "Camera integration for photo evidence",
       "Push notifications for assignments and alerts",
     ],

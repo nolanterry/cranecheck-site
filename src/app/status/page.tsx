@@ -70,12 +70,6 @@ function getOverallStatus(services: Service[]): ServiceStatus {
   return "operational";
 }
 
-const UPTIME_DAYS = Array.from({ length: 90 }, (_, i) => {
-  const d = new Date();
-  d.setDate(d.getDate() - (89 - i));
-  return { date: d.toISOString().slice(0, 10), status: "operational" as ServiceStatus };
-});
-
 export default function StatusPage() {
   const overall = getOverallStatus(SERVICES);
   const overallConfig = STATUS_CONFIG[overall];
@@ -102,26 +96,6 @@ export default function StatusPage() {
         </section>
 
         <div className="max-w-3xl mx-auto px-4 py-12 space-y-10">
-          {/* 90-Day Uptime Bar */}
-          <section>
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-semibold text-gray-900">90-Day Uptime</h2>
-              <span className="text-sm font-medium text-emerald-600">99.98%</span>
-            </div>
-            <div className="flex gap-[2px]" aria-label="90-day uptime history">
-              {UPTIME_DAYS.map((day) => (
-                <div
-                  key={day.date}
-                  className="flex-1 h-8 rounded-sm bg-emerald-400 hover:bg-emerald-500 transition-colors cursor-default"
-                  title={`${day.date}: ${STATUS_CONFIG[day.status].label}`}
-                />
-              ))}
-            </div>
-            <div className="flex justify-between text-xs text-gray-400 mt-1">
-              <span>90 days ago</span>
-              <span>Today</span>
-            </div>
-          </section>
 
           {/* Service List */}
           <section>

@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Security — CraneCheck",
   description:
-    "CraneCheck security practices — how we protect your crane inspection data with enterprise-grade encryption, SOC 2 controls, and OSHA-compliant data handling.",
+    "CraneCheck security practices — how we protect your crane inspection data.",
   alternates: { canonical: "/security" },
   openGraph: {
     title: "Security | CraneCheck",
@@ -22,13 +22,13 @@ const SECURITY_FEATURES = [
     icon: Lock,
     title: "Encryption at Rest & In Transit",
     description:
-      "All data is encrypted using AES-256 at rest and TLS 1.3 in transit. Inspection photos, PDF reports, and compliance records are encrypted before storage.",
+      "All data is encrypted using AES-256 at rest and TLS 1.3 in transit.",
   },
   {
     icon: Server,
     title: "Cloud Infrastructure",
     description:
-      "Hosted on Vercel and Neon (PostgreSQL) with automatic failover, daily backups, and point-in-time recovery. Infrastructure spans multiple availability zones for 99.9% uptime.",
+      "Hosted on Vercel and Neon (PostgreSQL) with automatic failover, daily backups, and point-in-time recovery.",
   },
   {
     icon: Users,
@@ -52,7 +52,7 @@ const SECURITY_FEATURES = [
     icon: AlertTriangle,
     title: "Incident Response",
     description:
-      "24-hour incident response SLA with documented escalation procedures. Security incidents are communicated via email and our /status page within 4 hours of detection.",
+      "Documented escalation procedures. Security incidents are communicated via email and our /status page within 4 hours of detection.",
   },
 ];
 
@@ -66,11 +66,6 @@ const COMPLIANCE_ITEMS = [
     title: "ANSI/ASME B30 Standards",
     description:
       "Our inspection checklists and data models align with ANSI/ASME B30 series standards for cranes, derricks, hoists, and rigging equipment.",
-  },
-  {
-    title: "SOC 2 Type II (In Progress)",
-    description:
-      "We are pursuing SOC 2 Type II certification for security, availability, and confidentiality trust service criteria. Target completion: Q3 2026.",
   },
   {
     title: "GDPR & CCPA",
@@ -107,8 +102,7 @@ export default function SecurityPage() {
               <span className="text-orange-500">Protected</span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              CraneCheck secures your inspection records, compliance documentation, and equipment data
-              with the same standards trusted by enterprise construction companies.
+              CraneCheck secures your inspection records, compliance documentation, and equipment data.
             </p>
           </div>
         </section>

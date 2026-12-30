@@ -7,7 +7,7 @@ import { ShieldCheck, Clock, FileSearch, ArrowRight } from "lucide-react";
 const BENEFITS = [
   {
     icon: ShieldCheck,
-    title: "OSHA Audit-Ready",
+    title: "Organized Inspection Records",
     description:
       "Digital inspection records organized by crane, date, and inspector — instantly accessible when compliance officers arrive.",
   },

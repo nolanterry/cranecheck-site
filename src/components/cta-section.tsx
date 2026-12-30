@@ -13,7 +13,7 @@ export function CTASection() {
         </h2>
         <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
           The next OSHA inspector won&apos;t accept &ldquo;we lost that binder.&rdquo;
-          CraneCheck gives you digital, searchable, audit-proof inspection records — starting today.
+          CraneCheck gives you digital, searchable inspection records — starting today.
         </p>
         <a
           href={SIGNUP_URL}

@@ -32,7 +32,7 @@ export function ComplianceSection() {
               </h2>
               <p className="text-gray-600 mb-8">
                 Every CraneCheck template maps directly to OSHA&apos;s crane inspection standards.
-                Your operators follow the checklist — compliance happens automatically.
+                Your operators follow the checklist for each inspection.
               </p>
               <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-3">
                 <AlertTriangle className="text-red-500 shrink-0 mt-0.5" size={20} />

@@ -52,7 +52,7 @@ const ENDPOINTS = [
   {
     category: "Compliance & Reports",
     icon: "📊",
-    description: "Generate audit-ready compliance documentation",
+    description: "Generate compliance documentation",
     endpoints: [
       { method: "GET", path: "/api/v1/reports/compliance", desc: "Generate OSHA compliance summary report" },
       { method: "GET", path: "/api/v1/reports/fleet", desc: "Fleet-wide inspection status overview" },
@@ -76,7 +76,7 @@ const WEBHOOK_EVENTS = [
   { event: "inspection.failed", desc: "Fired when an inspection contains critical deficiencies" },
   { event: "deficiency.created", desc: "Fired when a new deficiency is logged" },
   { event: "deficiency.resolved", desc: "Fired when a deficiency is marked resolved" },
-  { event: "equipment.lockout", desc: "Fired when a crane is locked out due to failed inspection" },
+  { event: "equipment.lockout", desc: "Equipment lockout event" },
   { event: "certification.expiring", desc: "Fired 30 days before an operator certification expires" },
 ];
 

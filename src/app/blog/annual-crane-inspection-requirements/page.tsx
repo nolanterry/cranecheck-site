@@ -285,7 +285,7 @@ export default function AnnualCraneInspectionRequirementsPage() {
               Never Miss an Annual Inspection Again
             </h2>
             <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-              CraneCheck automatically tracks inspection due dates, sends alerts before deadlines, and generates audit-ready documentation for every crane in your fleet.
+              CraneCheck automatically tracks inspection due dates, sends alerts before deadlines, and generates documentation for every crane in your fleet.
             </p>
             <Link
               href="/pricing"

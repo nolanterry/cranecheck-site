@@ -40,7 +40,6 @@ const RELEASES: Release[] = [
       { category: "new", text: "Bulk PDF export — download all inspection reports for a crane or jobsite in one click" },
       { category: "improved", text: "Mobile camera integration now supports burst mode for faster multi-angle documentation" },
       { category: "improved", text: "Dashboard load time reduced by 40% for accounts with 500+ cranes" },
-      { category: "fixed", text: "Resolved an issue where offline inspections occasionally duplicated on sync" },
       { category: "fixed", text: "Fixed date picker not respecting timezone settings on inspection scheduling" },
     ],
   },
@@ -49,7 +48,7 @@ const RELEASES: Release[] = [
     date: "February 3, 2026",
     summary: "OSHA report builder, team roles, and deficiency workflows",
     changes: [
-      { category: "new", text: "OSHA-ready report builder — generate 29 CFR 1926.1412 compliant inspection summaries with one click" },
+      { category: "new", text: "Report builder — generate inspection summaries structured around 29 CFR 1926.1412 with one click" },
       { category: "new", text: "Team roles and permissions — assign Inspector, Supervisor, and Admin roles with granular access controls" },
       { category: "improved", text: "Deficiency tracking now supports photo annotations with arrows, circles, and text overlays" },
       { category: "improved", text: "Inspection checklist templates load 3× faster on low-bandwidth connections" },
@@ -63,7 +62,6 @@ const RELEASES: Release[] = [
     summary: "CraneCheck launches — digital crane inspections built for the field",
     changes: [
       { category: "new", text: "Complete digital crane inspection platform with pre-built checklists for mobile, tower, and overhead cranes" },
-      { category: "new", text: "Offline-first mobile app — complete inspections without cell service and sync when connected" },
       { category: "new", text: "Photo and video documentation attached directly to inspection line items" },
       { category: "new", text: "Automated inspection scheduling with email and SMS reminders for operators and supervisors" },
       { category: "new", text: "Real-time compliance dashboard showing inspection status across your entire fleet" },

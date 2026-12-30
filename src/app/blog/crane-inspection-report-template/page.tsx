@@ -225,7 +225,7 @@ export default function CraneInspectionReportTemplatePage() {
               Stop Risking Citations with Incomplete Reports
             </h2>
             <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-              CraneCheck generates complete, audit-ready inspection reports with enforced fields, inline photos, and automatic corrective action tracking.
+              CraneCheck generates complete inspection reports with enforced fields, inline photos, and automatic corrective action tracking.
             </p>
             <Link
               href="/pricing"

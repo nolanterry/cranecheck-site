@@ -324,7 +324,7 @@ export default function CraneInspectionWindEnergyRenewablePage() {
 
             <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
               <h3 className="text-2xl font-bold text-white mb-3">Manage Wind Farm Crane Inspections</h3>
-              <p className="text-white/90 mb-6">CraneCheck helps wind energy contractors manage crane inspections across remote sites with offline-capable mobile inspections, tandem lift documentation, and weather condition logging — all synced when connectivity returns.</p>
+              <p className="text-white/90 mb-6">CraneCheck helps wind energy contractors manage crane inspections across remote sites with mobile inspections, tandem lift documentation, and weather condition logging.</p>
               <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
             </div>
           </div>

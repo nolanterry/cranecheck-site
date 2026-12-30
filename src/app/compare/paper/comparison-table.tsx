@@ -14,7 +14,6 @@ const ROWS: { feature: string; paper: CellValue; cranecheck: CellValue }[] = [
   { feature: "Searchable records", paper: false, cranecheck: true },
   { feature: "Weather resistance", paper: false, cranecheck: true },
   { feature: "Deficiency tracking system", paper: false, cranecheck: true },
-  { feature: "Equipment auto-lock on defects", paper: false, cranecheck: true },
   { feature: "GPS location tagging", paper: false, cranecheck: true },
   { feature: "Timestamp accuracy", paper: false, cranecheck: true },
   { feature: "Digital signatures", paper: false, cranecheck: true },

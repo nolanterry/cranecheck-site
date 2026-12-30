@@ -144,7 +144,7 @@ export default function InspectAllComparisonPage() {
                   <p className="text-gray-600 text-sm leading-relaxed">
                     14-day free trial with no credit card required. Sign up, download the mobile app, 
                     and start inspecting within minutes. Setup involves adding your equipment and 
-                    operators — the inspection templates are already OSHA-compliant out of the box.
+                    operators — the inspection templates are structured around 29 CFR 1926.1412.
                   </p>
                 </div>
 

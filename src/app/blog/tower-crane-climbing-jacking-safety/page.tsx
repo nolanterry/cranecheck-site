@@ -222,7 +222,7 @@ export default function TowerCraneClimbingJackingSafetyPage() {
 
               <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
                 <h3 className="text-2xl font-bold text-white mb-3">Document Tower Crane Climbing Operations</h3>
-                <p className="text-white/90 mb-6">CraneCheck provides digital climbing operation checklists with pre-climb, during-climb, and post-climb inspection forms, hydraulic system documentation, weather condition logging, and automatic compliance tracking for OSHA 1926.1435.</p>
+                <p className="text-white/90 mb-6">CraneCheck provides digital climbing operation checklists with pre-climb, during-climb, and post-climb inspection forms, hydraulic system documentation, weather condition logging, and compliance tracking for OSHA 1926.1435.</p>
                 <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
               </div>
             </div>

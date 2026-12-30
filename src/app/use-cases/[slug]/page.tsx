@@ -139,7 +139,7 @@ const USE_CASES: UseCase[] = [
     title: "CraneCheck for Safety Directors",
     metaTitle: "CraneCheck for Safety Directors — OSHA Audit Prep & Compliance Dashboards",
     metaDescription:
-      "Real-time compliance dashboards, automated OSHA audit prep, and deficiency resolution tracking. CraneCheck gives safety directors the visibility they need to protect crews and pass audits.",
+      "Real-time compliance dashboards, automated OSHA audit prep, and deficiency resolution tracking. CraneCheck gives safety directors the visibility they need across their fleet.",
     heroHeadline: "Real-Time Compliance Visibility. Zero Guesswork.",
     heroSub:
       "Safety directors carry the weight of every crane on every job site. CraneCheck gives you a live compliance picture — so you can catch problems before they become incidents, and walk into audits with confidence.",
@@ -169,7 +169,7 @@ const USE_CASES: UseCase[] = [
       },
       {
         title: "One-click OSHA audit packets",
-        desc: "Select a date range and generate a complete audit-ready packet: inspections, photos, deficiency resolutions, operator certs, and training records. PDF or digital — your choice.",
+        desc: "Select a date range and generate a complete packet: inspections, photos, deficiency resolutions, operator certs, and training records. PDF or digital — your choice.",
         feature: "Audit Packet Generator",
       },
       {
@@ -185,7 +185,7 @@ const USE_CASES: UseCase[] = [
     ],
     capabilities: [
       { title: "Live compliance dashboard", desc: "See your entire operation's compliance posture in real time — green/yellow/red status for every crane and every site." },
-      { title: "One-click OSHA audit packets", desc: "Generate complete audit-ready documentation: inspections, photos, deficiency resolutions, and operator certifications." },
+      { title: "One-click OSHA audit packets", desc: "Generate complete documentation: inspections, photos, deficiency resolutions, and operator certifications." },
       { title: "Deficiency workflow with accountability", desc: "Every deficiency triggers an automated workflow: assign, notify, track, verify, and close — with escalation alerts." },
       { title: "Trend analytics", desc: "Identify patterns before they become problems — deficiency frequency, inspection completion rates, and operator performance." },
     ],
@@ -334,7 +334,7 @@ export default function UseCaseDetailPage({ params }: { params: { slug: string }
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Simplify Crane Compliance?</h2>
             <p className="text-amber-100 mb-8">
-              Eliminate paper inspections and be audit-ready from day one. Start your free 14-day trial.
+              Eliminate paper inspections and keep digital records from day one. Start your free 14-day trial.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a

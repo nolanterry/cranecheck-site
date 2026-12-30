@@ -14,7 +14,6 @@ const ROWS: { feature: string; inspectall: CellValue; cranecheck: CellValue }[] 
   { feature: "Free trial availability", inspectall: false, cranecheck: "14 days" },
   { feature: "Mobile app (iOS/Android)", inspectall: true, cranecheck: true },
   { feature: "Photo verification with GPS", inspectall: "Basic", cranecheck: true },
-  { feature: "Offline inspection mode", inspectall: "Limited", cranecheck: true },
   { feature: "Setup time", inspectall: "Weeks", cranecheck: "< 30 minutes" },
   { feature: "NCCCO certification tracking", inspectall: false, cranecheck: true },
   { feature: "Equipment deficiency tracking", inspectall: true, cranecheck: true },

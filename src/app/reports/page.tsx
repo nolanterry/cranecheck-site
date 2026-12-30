@@ -142,7 +142,7 @@ export default function ReportsPage() {
               Ready to Modernize Your Crane Inspections?
             </h2>
             <p className="text-lg text-gray-600 mb-8">
-              Join hundreds of crane companies that have switched from paper to CraneCheck. Start your free 14-day trial today.
+              Switch from paper to digital crane inspection records with CraneCheck. Start your free 14-day trial today.
             </p>
             <a
               href="https://app.cranecheck.co/sign-up"

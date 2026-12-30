@@ -6,20 +6,12 @@ import { ChevronDown } from "lucide-react";
 
 const FAQS = [
   {
-    q: "Does CraneCheck meet OSHA's 29 CFR 1926.1412 requirements?",
-    a: "Yes. CraneCheck's inspection templates are built directly from the requirements in 29 CFR 1926.1412 for construction cranes and 29 CFR 1910.179 for overhead and gantry cranes. Every checkpoint maps to a specific regulatory requirement. Your completed digital inspections meet OSHA's documentation standards.",
-  },
-  {
-    q: "Can my operators use CraneCheck without cell service?",
-    a: "Yes. CraneCheck works offline on any smartphone. Operators can complete full inspections, take photos, and flag deficiencies without connectivity. Everything syncs automatically when they're back in range.",
-  },
-  {
     q: "How long does it take to complete an inspection?",
     a: "Most operators complete a full pre-shift inspection in under 3 minutes. That's faster than filling out a paper form — and the result is a timestamped, GPS-tagged, photo-documented digital record instead of a crumpled checklist.",
   },
   {
     q: "What happens when an operator finds a deficiency?",
-    a: "When an operator flags a critical deficiency, CraneCheck automatically locks the crane from further operation until the issue is resolved. The deficiency is logged with photos, assigned for corrective action, and tracked through resolution. Safety directors get instant notifications.",
+    a: "When an operator flags a deficiency, it is logged with photos, assigned for corrective action, and tracked through resolution. Safety directors get instant notifications.",
   },
   {
     q: "Can I try CraneCheck before committing?",

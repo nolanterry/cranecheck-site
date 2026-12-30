@@ -12,7 +12,7 @@ export const MIGRATIONS: Migration[] = [
     slug: "inspectall",
     name: "InspectAll",
     tagline:
-      "Move from InspectAll to CraneCheck and get crane-specific workflows, OSHA-ready reports, and faster field inspections — without losing your data.",
+      "Move from InspectAll to CraneCheck and get crane-specific workflows, PDF reports, and faster field inspections — without losing your data.",
     steps: [
       {
         title: "Export your InspectAll data",
@@ -54,8 +54,8 @@ export const MIGRATIONS: Migration[] = [
     featureMap: [
       { feature: "Crane-specific templates", them: "Generic checklists", us: "OSHA/ANSI B30 pre-built" },
       { feature: "Unlimited users", them: "Per-seat pricing", us: "Included in all plans" },
-      { feature: "Mobile inspections", them: "Basic mobile app", us: "Offline-capable with photo capture" },
-      { feature: "OSHA compliance reports", them: "Generic PDF export", us: "1-click audit-ready reports" },
+      { feature: "Mobile inspections", them: "Basic mobile app", us: "Mobile inspections with photo capture" },
+      { feature: "OSHA compliance reports", them: "Generic PDF export", us: "1-click PDF reports" },
       { feature: "Deficiency tracking", them: "Manual follow-up", us: "Automated alerts + escalation" },
       { feature: "Equipment registry", them: "Basic asset list", us: "Full lifecycle tracking with certifications" },
       { feature: "Load chart documentation", them: "Not included", us: "Built-in load chart verification" },
@@ -125,11 +125,11 @@ export const MIGRATIONS: Migration[] = [
     ],
     featureMap: [
       { feature: "Inspection records", them: "Paper forms / filing cabinets", us: "Searchable digital archive" },
-      { feature: "OSHA compliance", them: "Manual tracking / hope", us: "Automated compliance monitoring" },
+      { feature: "OSHA compliance", them: "Manual tracking / hope", us: "Digital compliance records" },
       { feature: "Deficiency follow-up", them: "Sticky notes / memory", us: "Automated alerts + escalation" },
       { feature: "Photo documentation", them: "Separate camera + printing", us: "In-app photo capture + annotation" },
       { feature: "Report generation", them: "Hours of manual typing", us: "1-click PDF generation" },
-      { feature: "Audit readiness", them: "Scramble when OSHA calls", us: "Always audit-ready" },
+      { feature: "Audit readiness", them: "Scramble when OSHA calls", us: "Digital records organized by crane and date" },
       { feature: "Multi-site visibility", them: "Drive to each site", us: "Real-time dashboard across all sites" },
       { feature: "Record retention", them: "Boxes in storage", us: "Automatic 7-year digital retention" },
     ],
@@ -145,10 +145,6 @@ export const MIGRATIONS: Migration[] = [
       {
         q: "What about my years of historical paper records?",
         a: "You can photograph and attach paper records to equipment profiles in CraneCheck. For large archives, our team can help with bulk digitization.",
-      },
-      {
-        q: "Do I need internet access in the field?",
-        a: "CraneCheck works offline. Inspections sync automatically when you reconnect — critical for remote job sites and crane yards without reliable WiFi.",
       },
     ],
   },
@@ -202,7 +198,7 @@ export const MIGRATIONS: Migration[] = [
       { feature: "Load chart tracking", them: "Not available", us: "Built-in load chart verification" },
       { feature: "Lift plan documentation", them: "Separate process", us: "Integrated lift planning" },
       { feature: "Rigging inspection", them: "Add-on module", us: "Included in core platform" },
-      { feature: "Mobile experience", them: "Responsive web", us: "Native mobile app with offline" },
+      { feature: "Mobile experience", them: "Responsive web", us: "Native mobile app" },
       { feature: "Support", them: "Ticket-based", us: "Live chat + dedicated onboarding" },
     ],
     faqs: [

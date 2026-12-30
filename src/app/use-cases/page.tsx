@@ -7,7 +7,7 @@ import { ArrowRight, Truck, Building2, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Use Cases — CraneCheck for Every Role on the Job Site",
   description:
-    "See how CraneCheck helps general contractors, crane rental companies, and safety directors streamline OSHA crane inspections, reduce compliance risk, and pass audits with confidence.",
+    "See how CraneCheck helps general contractors, crane rental companies, and safety directors streamline OSHA crane inspections and reduce compliance risk.",
   openGraph: {
     title: "CraneCheck Use Cases — Built for How You Work",
     description:

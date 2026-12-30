@@ -478,7 +478,7 @@ export default function CraneDutyCycleServiceClassificationPage() {
               <p className="text-gray-600 mb-4">
                 CraneCheck lets you assign CMAA or FEM service classes to each crane in your fleet
                 and automatically calibrates inspection frequency recommendations and overdue alerts
-                to match actual duty intensity &mdash; with full audit-ready documentation.
+                to match actual duty intensity &mdash; with full documentation.
               </p>
               <Link
                 href="/demo"

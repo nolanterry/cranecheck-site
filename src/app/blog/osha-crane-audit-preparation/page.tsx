@@ -480,7 +480,7 @@ export default function OSHACraneAuditPreparationPage() {
         <section className="bg-navy py-16 px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl font-bold text-white mb-4">
-              Be Audit-Ready Every Day with CraneCheck
+              Keep Crane Inspection Records with CraneCheck
             </h2>
             <p className="text-gray-300 mb-8 text-lg">
               CraneCheck automates your crane inspection documentation so

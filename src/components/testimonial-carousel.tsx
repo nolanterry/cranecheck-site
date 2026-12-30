@@ -33,7 +33,7 @@ const HIGHLIGHTS = [
     icon: FileText,
     title: "One-Click Audit Reports",
     description:
-      "Generate complete, audit-ready PDF reports in seconds. Organized by crane, date range, or inspector.",
+      "Generate complete PDF reports in seconds. Organized by crane, date range, or inspector.",
   },
 ];
 
@@ -71,7 +71,7 @@ export function TestimonialCarousel() {
           Everything You Need for Crane Compliance
         </h2>
         <p className="text-gray-500 mb-12">
-          Purpose-built features that replace paper binders with audit-ready
+          Purpose-built features that replace paper binders with
           digital records.
         </p>
 

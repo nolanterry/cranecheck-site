@@ -399,7 +399,7 @@ export default function CranePreErectionPlanningGuidePage() {
 
               <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
                 <h3 className="text-2xl font-bold text-white mb-3">Streamline Pre-Erection Planning with CraneCheck</h3>
-                <p className="text-white/90 mb-6">CraneCheck provides digital pre-erection checklists, permit tracking, A/D director documentation, and site survey templates that keep your planning organized and audit-ready from the first site visit to final assembly sign-off.</p>
+                <p className="text-white/90 mb-6">CraneCheck provides digital pre-erection checklists, permit tracking, A/D director documentation, and site survey templates that keep your planning organized from the first site visit to final assembly sign-off.</p>
                 <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
               </div>
             </div>

@@ -252,7 +252,7 @@ export default function CraneAccidentInvestigationDocumentationPage() {
               Build Your Defense Before You Need It
             </h2>
             <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-              CraneCheck creates the complete, audit-ready inspection trail that protects your company when it matters most.
+              CraneCheck creates the complete inspection trail that protects your company when it matters most.
             </p>
             <Link
               href="/pricing"

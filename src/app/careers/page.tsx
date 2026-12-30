@@ -51,7 +51,7 @@ const POSITIONS = [
     department: "Engineering",
     location: "Remote (US)",
     type: "Full-time",
-    description: "Build the core platform powering crane inspection workflows for thousands of construction companies. Next.js, TypeScript, PostgreSQL.",
+    description: "Build the core platform powering crane inspection workflows. Next.js, TypeScript, PostgreSQL.",
   },
   {
     title: "Product Designer",
