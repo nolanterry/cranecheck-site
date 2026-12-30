@@ -3,7 +3,7 @@ import { CheckCircle, ArrowRight, Check, Clock, AlertTriangle, FileText, Shield,
 
 export const metadata: Metadata = {
   title: "Crane Inspection Software — Digital Checklists & OSHA Compliance | CraneCheck",
-  description: "Purpose-built crane inspection software. Digital checklists, automatic compliance tracking, and audit-ready reports. Start your free 14-day trial.",
+  description: "Purpose-built crane inspection software. Digital checklists, deficiency tracking, and PDF reports. Start your free 14-day trial.",
   robots: { index: false, follow: false },
   alternates: { canonical: "/lp/crane-inspection-software" },
 };
@@ -19,10 +19,9 @@ const FEATURES = [
   "29 CFR 1926.1412 & 1926.1417 built in",
   "Photo documentation with GPS stamps",
   "Automatic deficiency flagging & follow-up",
-  "Audit-ready reports generated instantly",
+  "PDF reports generated instantly",
   "Multi-crane fleet dashboard",
   "Maintenance scheduling & reminders",
-  "Works offline — sync when connected",
 ];
 
 const SIGNUP_URL = "https://app.cranecheck.co/sign-up";
@@ -57,7 +56,7 @@ export default function LPCraneInspectionSoftware() {
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-8">
             CraneCheck is crane inspection software purpose-built for safety teams.
-            Digital checklists, automatic compliance tracking, and audit-ready reports — all from a tablet.
+            Digital checklists, deficiency tracking, and PDF reports — all from a tablet.
           </p>
           <a
             href={SIGNUP_URL}
@@ -90,7 +89,7 @@ export default function LPCraneInspectionSoftware() {
       <section className="py-16 md:py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-navy">
-            Everything You Need for Compliant Crane Inspections
+            Everything You Need for Digital Crane Inspections
           </h2>
           <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
             {FEATURES.map((f) => (
@@ -110,7 +109,7 @@ export default function LPCraneInspectionSoftware() {
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4 text-navy">Ready to Go Digital?</h2>
           <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-            Replace paper checklists with audit-ready digital records. Start your free trial
+            Replace paper checklists with digital records. Start your free trial
             and run your first digital inspection in minutes.
           </p>
           <a
@@ -157,7 +156,7 @@ export default function LPCraneInspectionSoftware() {
             Ready to Go Digital?
           </h2>
           <p className="text-white/80 text-lg mb-8">
-            Join crane companies that replaced paper binders with audit-ready digital records.
+            Replace paper binders with digital records.
           </p>
           <a
             href={SIGNUP_URL}

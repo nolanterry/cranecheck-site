@@ -175,7 +175,7 @@ export default function CraneInspectionPipelineConstructionPage() {
 
               <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
                 <h3 className="text-2xl font-bold text-white mb-3">Streamline Pipeline &amp; Oil/Gas Crane Inspections</h3>
-                <p className="text-white/90 mb-6">CraneCheck provides ASME B30.14, API 2D, and OSHA-compliant inspection templates built for pipeline construction environments. Capture field data, manage multi-crane spreads, and generate client-ready reports from the ROW.</p>
+                <p className="text-white/90 mb-6">CraneCheck provides ASME B30.14, API 2D, and inspection templates structured around OSHA requirements, built for pipeline construction environments. Capture field data, manage multi-crane spreads, and generate client-ready reports from the ROW.</p>
                 <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
               </div>
             </div>

@@ -268,12 +268,12 @@ export default function BlogPost() {
             </ul>
 
             <p>
-              OSHA requires that annual/comprehensive inspection records be maintained for the life of the crane. Shift inspection records should be retained per company policy but at minimum until the next annual inspection. CraneCheck digitizes this entire process — every checklist item, photo, and deficiency is captured in a searchable, audit-ready format.
+              OSHA requires that annual/comprehensive inspection records be maintained for the life of the crane. Shift inspection records should be retained per company policy but at minimum until the next annual inspection. CraneCheck digitizes this entire process — every checklist item, photo, and deficiency is captured in a searchable format.
             </p>
 
             <div className="bg-brand-light border border-brand/20 rounded-xl p-8 mt-12 not-prose">
               <h3 className="text-xl font-bold text-navy mb-2">Ready to modernize your crane inspections?</h3>
-              <p className="text-gray-600 mb-4">CraneCheck helps crane companies digitize inspections, track compliance, and pass audits with confidence.</p>
+              <p className="text-gray-600 mb-4">CraneCheck helps crane companies digitize inspections and track compliance.</p>
               <Link href="/demo" className="inline-block bg-brand hover:bg-brand-dark text-white font-semibold px-6 py-3 rounded-lg transition-colors">Book a Demo →</Link>
             </div>
           </div>

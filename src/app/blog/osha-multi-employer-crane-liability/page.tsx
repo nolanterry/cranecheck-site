@@ -784,7 +784,7 @@ export default function OshaMultiEmployerCraneLiabilityPage() {
                 Centralize Crane Compliance Across Every Employer on the Jobsite
               </h2>
               <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-                CraneCheck gives general contractors, crane owners, and operator employers a single platform for inspection records, operator credentials, and audit-ready documentation &ndash; so every party can demonstrate reasonable diligence when it matters most.
+                CraneCheck gives general contractors, crane owners, and operator employers a single platform for inspection records, operator credentials, and inspection documentation &ndash; so every party can demonstrate reasonable diligence when it matters most.
               </p>
               <a href="/pricing" className="inline-block bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg mr-4">View Pricing</a>
               <a href="/demo" className="inline-block border border-brand text-brand hover:bg-brand hover:text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg">Request Demo</a>

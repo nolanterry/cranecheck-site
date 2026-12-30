@@ -214,7 +214,7 @@ export default function CraneInspectionRecordRetentionPage() {
               Records That Last Forever — Automatically
             </h2>
             <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-              CraneCheck stores every inspection, maintenance record, and document digitally with automatic backups. No filing cabinets. No lost records. Audit-ready in seconds.
+              CraneCheck stores every inspection, maintenance record, and document digitally with automatic backups. No filing cabinets. No lost records. Reports available in seconds.
             </p>
             <Link
               href="/pricing"

@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Compare CraneCheck — See How We Stack Up",
-  description: "Compare CraneCheck with alternatives like InspectAll, paper logs, and spreadsheets. See why crane companies choose our OSHA-compliant inspection software.",
+  description: "Compare CraneCheck with alternatives like InspectAll, paper logs, and spreadsheets. See how CraneCheck compares for digital crane inspection records.",
   alternates: { canonical: "/compare" },
 };
 
@@ -37,7 +37,7 @@ const DIFFERENTIATORS = [
   {
     icon: Clock,
     title: "14-Day Free Trial",
-    description: "Start inspecting today. No credit card required, no sales calls. Download the app and begin with pre-built OSHA-compliant templates."
+    description: "Start inspecting today. No credit card required, no sales calls. Download the app and begin with pre-built templates structured around 29 CFR 1926.1412."
   },
   {
     icon: Users,
@@ -104,8 +104,8 @@ export default function ComparePage() {
             <span className="text-brand">See How We Stack Up.</span>
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Honest comparisons with alternatives. See why crane companies choose CraneCheck 
-            for OSHA-compliant inspections across all crane types.
+            Honest comparisons with alternatives. See how CraneCheck handles digital
+            crane inspection records across all crane types.
           </p>
         </div>
 
@@ -182,8 +182,7 @@ export default function ComparePage() {
               Ready to See the Difference?
             </h2>
             <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-              Start your 14-day free trial today. No credit card required. 
-              See why crane companies choose CraneCheck for OSHA compliance.
+              Start your 14-day free trial today. No credit card required.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a 

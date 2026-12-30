@@ -365,7 +365,7 @@ export default function CraneInspectionMiningOperationsPage() {
             <div className="not-prose">
               <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
                 <h3 className="text-2xl font-bold text-white mb-3">Streamline Mining Crane Inspections</h3>
-                <p className="text-white/90 mb-6">CraneCheck supports MSHA-compliant inspection workflows for surface and underground crane operations. Track dust exposure effects, dragline inspections, and hoist certifications — all in one digital platform.</p>
+                <p className="text-white/90 mb-6">CraneCheck supports inspection workflows structured around MSHA requirements for surface and underground crane operations. Track dust exposure effects, dragline inspections, and hoist certifications — all in one digital platform.</p>
                 <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
               </div>
             </div>

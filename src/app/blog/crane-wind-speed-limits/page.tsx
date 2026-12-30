@@ -716,7 +716,7 @@ export default function CraneWindSpeedLimitsPage() {
             {/* CTA */}
             <div className="not-prose mt-12 bg-gradient-to-br from-navy via-navy-light to-navy rounded-2xl p-8 md:p-12 text-center">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Weather-Integrated Crane Inspection &amp; Documentation</h2>
-              <p className="text-gray-300 mb-8 max-w-xl mx-auto">CraneCheck&apos;s platform integrates real-time weather monitoring with your crane inspection workflow&mdash;automatic wind speed logging, height-corrected readings, gust factor alerts, and digital go/no-go documentation that keeps your operations OSHA-compliant in any weather condition.</p>
+              <p className="text-gray-300 mb-8 max-w-xl mx-auto">CraneCheck&apos;s platform integrates real-time weather monitoring with your crane inspection workflow&mdash;automatic wind speed logging, height-corrected readings, gust factor alerts, and digital go/no-go documentation for any weather condition.</p>
               <a href="/pricing" className="inline-block bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg mr-4">See Pricing</a>
               <a href="/demo" className="inline-block border border-brand text-brand hover:bg-brand hover:text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg">Request Demo</a>
             </div>

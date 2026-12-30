@@ -183,7 +183,7 @@ export default function ConExpo2026CraneInspectionTechnologyPage() {
               Go Digital Before Your Competitors Do
             </h2>
             <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-              CraneCheck is the modern crane inspection platform built for companies ready to leave paper behind. Mobile inspections, automatic scheduling, and audit-ready reports.
+              CraneCheck is the modern crane inspection platform built for companies ready to leave paper behind. Mobile inspections, automatic scheduling, and PDF reports.
             </p>
             <Link
               href="/pricing"

@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/customers", destination: "/", permanent: true },
+      { source: "/customers/:path*", destination: "/", permanent: true },
+      { source: "/lp/osha-crane-compliance", destination: "/", permanent: true },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

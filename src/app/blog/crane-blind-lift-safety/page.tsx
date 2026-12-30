@@ -339,7 +339,7 @@ export default function CraneBlindLiftSafetyPage() {
 
             <div className="bg-brand-light border border-brand/20 rounded-xl p-8 mt-12 not-prose">
               <h3 className="text-xl font-bold text-navy mb-2">Document your blind lift plans digitally.</h3>
-              <p className="text-gray-600 mb-4">CraneCheck makes it easy to capture pre-lift briefings, signal person qualifications, and communication protocols &#8212; all in one audit-ready system.</p>
+              <p className="text-gray-600 mb-4">CraneCheck makes it easy to capture pre-lift briefings, signal person qualifications, and communication protocols &#8212; all in one system.</p>
               <Link href="/demo" className="inline-block bg-brand hover:bg-brand-dark text-white font-semibold px-6 py-3 rounded-lg transition-colors">Book a Demo &#8594;</Link>
             </div>
           </div>

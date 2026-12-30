@@ -321,8 +321,7 @@ export default function CraneModificationAlterationInspectionPage() {
               </p>
               <p className="text-gray-600 mb-4">
                 CraneCheck links modification documentation, engineering approvals, and post-modification
-                inspections to each crane&rsquo;s permanent digital record &mdash; always accessible,
-                always audit-ready.
+                inspections to each crane&rsquo;s permanent digital record &mdash; always accessible.
               </p>
               <Link
                 href="/demo"

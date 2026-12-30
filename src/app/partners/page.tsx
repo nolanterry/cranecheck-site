@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Partner Program — CraneCheck",
-  description: "Join the CraneCheck partner program. Earn recurring commissions referring crane companies, or integrate your product with our OSHA-compliant inspection platform.",
+  description: "Join the CraneCheck partner program. Earn recurring commissions referring crane companies, or integrate your product with our crane inspection platform.",
   alternates: { canonical: "/partners" },
 };
 
@@ -86,7 +86,7 @@ const partnerSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "CraneCheck Partner Program",
-  description: "Join the CraneCheck partner program. Earn recurring commissions or integrate your product with OSHA-compliant crane inspection software.",
+  description: "Join the CraneCheck partner program. Earn recurring commissions or integrate your product with crane inspection software.",
   url: "https://cranecheck.co/partners",
   breadcrumb: {
     "@type": "BreadcrumbList",

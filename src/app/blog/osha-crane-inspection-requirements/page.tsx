@@ -535,7 +535,7 @@ export default function OSHACraneInspectionRequirementsPage() {
                 Stop Worrying About OSHA Compliance
               </h2>
               <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-                CraneCheck gives your team digital inspection checklists mapped
+                CraneCheck gives your team digital inspection checklists structured around
                 to 29 CFR 1926.1412 and 29 CFR 1910.179, automatic scheduling,
                 and instant audit reports. Start your free trial today.
               </p>

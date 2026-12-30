@@ -8,7 +8,6 @@ const PRODUCT_LINKS = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Blog", href: "/blog" },
-  { label: "Customers", href: "/customers" },
   { label: "Use Cases", href: "/use-cases" },
   { label: "Resources", href: "/resources" },
   { label: "Help Center", href: "/help" },
@@ -48,7 +47,7 @@ export function Footer() {
               <span className="font-bold text-lg">CraneCheck</span>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
-              OSHA-compliant crane inspection software that keeps your crews safe and your records audit-ready.
+              Digital crane inspection record keeping, structured around 29 CFR 1926.1412.
             </p>
             <p className="text-sm text-gray-500 mt-4">
               support@cranecheck.co

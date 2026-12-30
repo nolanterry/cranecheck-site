@@ -570,7 +570,7 @@ export default function CraneLoadMomentIndicatorRequirementsPage() {
               <p className="text-gray-300 mb-8 max-w-xl mx-auto">
                 CraneCheck streamlines LMI testing documentation, calibration
                 scheduling, override event logging, and sensor health tracking
-                &mdash; all linked to each crane asset with audit-ready reports
+                &mdash; all linked to each crane asset with reports
                 generated in seconds.
               </p>
               <a

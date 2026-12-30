@@ -232,7 +232,7 @@ export default function ResourcesPage() {
             Ready to Go Digital?
           </h2>
           <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-            CraneCheck replaces paper checklists with OSHA-compliant digital inspections. Start your 14-day free trial — no credit card required.
+            CraneCheck replaces paper checklists with digital inspection records. Start your 14-day free trial — no credit card required.
           </p>
           <a
             href="https://app.cranecheck.co/sign-up"

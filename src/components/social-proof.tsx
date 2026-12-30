@@ -5,9 +5,9 @@ import { useRef } from "react";
 import { Shield, Smartphone, FileCheck, Clock } from "lucide-react";
 
 const FEATURES = [
-  { icon: Shield, value: "29 CFR 1926", label: "Subpart CC Compliant" },
+  { icon: Shield, value: "29 CFR 1926", label: "Subpart CC" },
   { icon: Smartphone, value: "Mobile", label: "Phone & Tablet Ready" },
-  { icon: FileCheck, value: "Instant", label: "Audit-Ready Reports" },
+  { icon: FileCheck, value: "PDF", label: "Inspection Reports" },
   { icon: Clock, value: "Minutes", label: "Not Hours per Inspection" },
 ];
 

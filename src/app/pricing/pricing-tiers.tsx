@@ -11,12 +11,11 @@ const ALL_FEATURES = [
   "Unlimited inspections",
   "All crane type templates",
   "Photo evidence & GPS tagging",
-  "Deficiency tracking & auto-lock",
+  "Deficiency tracking",
   "PDF compliance reports",
   "Team management & NCCCO tracking",
   "Equipment registry",
   "Inspection history & search",
-  "Offline mode",
 ];
 
 const TIERS = [
@@ -59,7 +58,7 @@ const TIERS = [
     cta: "Contact Sales",
     ctaStyle: "border border-gray-300 text-gray-700 hover:bg-gray-50",
     href: "/contact",
-    features: [...ALL_FEATURES, "Priority email support", "SSO / SAML", "Dedicated account manager", "Custom onboarding", "SLA guarantee"],
+    features: [...ALL_FEATURES, "Priority email support", "SSO / SAML", "Dedicated account manager", "Custom onboarding"],
     highlight: false,
     showSavings: false,
   },

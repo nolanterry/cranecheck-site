@@ -29,7 +29,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: "OSHA Crane Inspection",
     slug: "osha-crane-inspection",
     definition: "A mandatory examination of crane equipment to verify safe operating condition per OSHA standards.",
-    longDescription: "OSHA crane inspections are legally required examinations that verify cranes meet safety standards before and during operation. These inspections fall into three tiers: pre-shift visual inspections (daily), periodic/monthly inspections (documented), and annual comprehensive inspections (by a qualified person). OSHA inspectors can arrive unannounced and request inspection records going back years. Companies without proper documentation face citations, fines, and potential work stoppages. Digital inspection software like CraneCheck replaces paper checklists with searchable, audit-ready records.",
+    longDescription: "OSHA crane inspections are legally required examinations that verify cranes meet safety standards before and during operation. These inspections fall into three tiers: pre-shift visual inspections (daily), periodic/monthly inspections (documented), and annual comprehensive inspections (by a qualified person). OSHA inspectors can arrive unannounced and request inspection records going back years. Companies without proper documentation face citations, fines, and potential work stoppages. Digital inspection software like CraneCheck replaces paper checklists with searchable digital records.",
     relatedTerms: ["29-cfr-1926-1412", "shift-inspection", "annual-inspection", "compliance-audit"],
     category: "OSHA Regulations",
   },

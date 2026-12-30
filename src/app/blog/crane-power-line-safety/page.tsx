@@ -961,7 +961,7 @@ export default function CranePowerLineSafetyPage() {
                 CraneCheck helps you capture power line assessments, encroachment
                 prevention measures, crew training acknowledgments, and
                 emergency procedures &mdash; all linked to the specific crane,
-                job site, and lift. Produce audit-ready records in seconds.
+                job site, and lift. Produce digital records in seconds.
               </p>
               <a
                 href="/pricing"

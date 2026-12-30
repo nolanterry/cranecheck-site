@@ -612,7 +612,7 @@ export default function CraneSwingRadiusSafetyZonesPage() {
             {/* CTA */}
             <div className="not-prose mt-12 bg-gradient-to-br from-navy via-navy-light to-navy rounded-2xl p-8 md:p-12 text-center">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Document Swing Radius Safety Zones Digitally</h2>
-              <p className="text-gray-300 mb-8 max-w-xl mx-auto">CraneCheck&apos;s digital inspection platform includes swing radius safety zone checklists, barricade verification workflows, and pinch-point assessment templates &ndash; all with timestamped photos, GPS tagging, and instant cloud backup for OSHA-ready documentation.</p>
+              <p className="text-gray-300 mb-8 max-w-xl mx-auto">CraneCheck&apos;s digital inspection platform includes swing radius safety zone checklists, barricade verification workflows, and pinch-point assessment templates &ndash; all with timestamped photos, GPS tagging, and instant cloud backup.</p>
               <a href="/pricing" className="inline-block bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg mr-4">See Pricing</a>
               <a href="/demo" className="inline-block border border-brand text-brand hover:bg-brand hover:text-white font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg">Request Demo</a>
             </div>

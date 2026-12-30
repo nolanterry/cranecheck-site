@@ -8,7 +8,7 @@ const SIGNUP_URL = "https://app.cranecheck.co/sign-up";
 const STATS = [
   { icon: Shield, value: "$165K+", label: "OSHA fine per willful violation" },
   { icon: Clock, value: "<3 min", label: "Complete inspection time" },
-  { icon: FileCheck, value: "100%", label: "Audit-ready documentation" },
+  { icon: FileCheck, value: "Digital", label: "Inspection records" },
 ];
 
 export function HeroSection() {
@@ -23,7 +23,7 @@ export function HeroSection() {
             transition={{ duration: 0.5 }}
           >
             <span className="inline-block bg-brand/15 text-brand text-xs font-semibold px-3 py-1 rounded-full mb-6 border border-brand/20">
-              29 CFR 1926.1412 Compliant
+              Structured around 29 CFR 1926.1412
             </span>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 text-white">
               Stop Gambling with{" "}
@@ -31,7 +31,7 @@ export function HeroSection() {
             </h1>
             <p className="text-lg text-gray-300 mb-8 max-w-xl">
               CraneCheck digitizes your OSHA crane inspections. Complete pre-shift
-              checklists in under 3 minutes. Be audit-ready when OSHA arrives.
+              checklists in under 3 minutes.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-14">
               <a

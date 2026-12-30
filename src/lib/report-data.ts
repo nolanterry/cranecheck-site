@@ -17,7 +17,7 @@ export const REPORTS: Report[] = [
     slug: "2026-crane-inspection-compliance-report",
     title: "2026 State of Crane Inspection Compliance",
     subtitle: "How construction companies are adapting to stricter OSHA enforcement and digital documentation requirements",
-    description: "A comprehensive analysis of crane inspection compliance trends across the U.S. construction industry. Based on OSHA enforcement data, industry surveys, and interviews with safety directors at 200+ crane companies. Covers citation trends, common violations, digital adoption rates, and ROI of compliance software.",
+    description: "A comprehensive analysis of crane inspection compliance trends across the U.S. construction industry. Based on OSHA enforcement data. Covers citation trends, common violations, digital adoption rates, and ROI of compliance software.",
     pages: 28,
     readTime: "15 min read",
     publishDate: "March 2026",
@@ -31,13 +31,12 @@ export const REPORTS: Report[] = [
     ],
     sections: [
       { title: "OSHA Enforcement Trends", description: "Analysis of 29 CFR 1926.1400 citation data from 2023-2025, including regional variations and most-cited standards." },
-      { title: "Digital Adoption Landscape", description: "Survey results from 200+ crane companies on inspection technology adoption, barriers, and planned investments." },
+      { title: "Digital Adoption Landscape", description: "Inspection technology adoption, barriers, and planned investments." },
       { title: "Cost of Non-Compliance", description: "Total cost analysis including fines, project delays, insurance premium increases, and litigation expenses." },
       { title: "Best Practices from Top Performers", description: "Case studies from companies with zero OSHA citations over 3+ years and the systems they use." },
       { title: "2026-2028 Outlook", description: "Predicted regulatory changes, technology trends, and workforce impacts on crane inspection compliance." },
     ],
     stats: [
-      { value: "200+", label: "Companies Surveyed" },
       { value: "3 Years", label: "Data Analyzed" },
       { value: "28 Pages", label: "Full Report" },
     ],

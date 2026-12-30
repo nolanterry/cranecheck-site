@@ -704,7 +704,7 @@ export default function CraneLockoutTagoutPage() {
                 <p className="text-white/90 mb-8 max-w-xl mx-auto">
                   CraneCheck lets you attach machine-specific LOTO procedures
                   directly to each crane asset, track annual procedure reviews,
-                  and generate audit-ready compliance reports in seconds &mdash;
+                  and generate compliance reports in seconds &mdash;
                   so you&apos;re never caught without documentation during an
                   OSHA inspection.
                 </p>

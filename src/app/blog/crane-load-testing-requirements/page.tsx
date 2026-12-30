@@ -409,7 +409,7 @@ export default function CraneLoadTestingRequirementsPage() {
 
               <div className="bg-gradient-to-r from-brand to-brand-dark rounded-xl p-8 text-center mt-12">
                 <h3 className="text-2xl font-bold text-white mb-3">Digitize Your Load Test Documentation</h3>
-                <p className="text-white/90 mb-6">CraneCheck provides structured load test documentation templates with automatic compliance tracking, PE signature workflows, and instant availability at any job site. Eliminate paper records that get lost between the shop and the field.</p>
+                <p className="text-white/90 mb-6">CraneCheck provides structured load test documentation templates with compliance tracking, PE signature workflows, and instant availability at any job site. Eliminate paper records that get lost between the shop and the field.</p>
                 <a href="https://cranecheck.co/demo" className="inline-block bg-white text-brand font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition">Schedule Demo</a>
               </div>
             </div>

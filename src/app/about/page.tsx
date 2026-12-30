@@ -71,7 +71,7 @@ export default function AboutPage() {
                     29 CFR 1910.179 for overhead and gantry cranes.
                   </p>
                   <p>
-                    Today, crane companies across the country use CraneCheck to complete their daily
+                    CraneCheck helps crews complete their daily
                     pre-shift inspections in under 3 minutes, track deficiencies through resolution,
                     and pull up any inspection record in seconds when OSHA arrives.
                   </p>

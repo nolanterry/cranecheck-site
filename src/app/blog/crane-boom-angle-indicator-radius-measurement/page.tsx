@@ -179,7 +179,7 @@ export default function CraneBoomAngleIndicatorRadiusMeasurementPage() {
             {/* CTA */}
             <div className="not-prose mt-12 bg-gradient-to-r from-brand to-brand-dark rounded-2xl p-8 md:p-12 text-center">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Track Boom Angle Indicator Calibration &amp; Compliance</h2>
-              <p className="text-gray-100 mb-8 max-w-xl mx-auto">CraneCheck automates calibration scheduling, field verification documentation, and sensor health tracking for every crane in your fleet &mdash; with audit-ready reports generated in seconds.</p>
+              <p className="text-gray-100 mb-8 max-w-xl mx-auto">CraneCheck automates calibration scheduling, field verification documentation, and sensor health tracking for every crane in your fleet &mdash; with PDF reports generated in seconds.</p>
               <a href="/pricing" className="inline-block bg-white hover:bg-gray-100 text-brand font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg mr-4">View Pricing</a>
               <a href="/demo" className="inline-block border border-white text-white hover:bg-white hover:text-brand font-semibold px-8 py-3.5 rounded-lg transition-colors text-lg">Request Demo</a>
             </div>

@@ -7,11 +7,10 @@ import { Check, X, Minus } from "lucide-react";
 type CellValue = boolean | string;
 
 const ROWS: { feature: string; paper: CellValue; generic: CellValue; cranecheck: CellValue }[] = [
-  { feature: "OSHA 1926.1412 compliant templates", paper: false, generic: false, cranecheck: true },
+  { feature: "Templates structured around OSHA 1926.1412", paper: false, generic: false, cranecheck: true },
   { feature: "Mobile inspection from any phone", paper: false, generic: true, cranecheck: true },
-  { feature: "Offline mode", paper: true, generic: false, cranecheck: true },
   { feature: "Photo evidence with GPS & timestamp", paper: false, generic: "Limited", cranecheck: true },
-  { feature: "Deficiency tracking & auto-lock", paper: false, generic: false, cranecheck: true },
+  { feature: "Deficiency tracking", paper: false, generic: false, cranecheck: true },
   { feature: "Equipment registry", paper: false, generic: "Basic", cranecheck: true },
   { feature: "PDF audit reports (one-click)", paper: false, generic: "Manual export", cranecheck: true },
   { feature: "NCCCO cert tracking", paper: false, generic: false, cranecheck: true },

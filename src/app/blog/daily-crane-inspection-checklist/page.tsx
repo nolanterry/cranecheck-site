@@ -491,8 +491,8 @@ export default function DailyCraneInspectionChecklistPage() {
             </h2>
             <p className="text-gray-600 mb-8 max-w-xl mx-auto">
               CraneCheck gives your operators digital daily inspection
-              checklists built to OSHA standards — with enforced completeness,
-              automatic timestamps, instant deficiency alerts, and audit-ready
+              checklists structured around OSHA requirements — with enforced completeness,
+              automatic timestamps, instant deficiency alerts, and digital
               records. Set up your first crane in minutes.
             </p>
             <a

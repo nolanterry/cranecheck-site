@@ -1,6 +1,6 @@
 "use client";
 
-import { Shield, Lock, Clock, CreditCard, CheckCircle, XCircle } from "lucide-react";
+import { Lock, CreditCard, XCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const badges = [
@@ -10,24 +10,9 @@ const badges = [
     subtitle: "256-bit SSL encryption",
   },
   {
-    icon: Shield,
-    title: "Money-Back Guarantee",
-    subtitle: "30-day full refund",
-  },
-  {
-    icon: Clock,
-    title: "99.9% Uptime",
-    subtitle: "Enterprise-grade SLA",
-  },
-  {
     icon: CreditCard,
     title: "No Card for Trial",
     subtitle: "14 days free, no strings",
-  },
-  {
-    icon: CheckCircle,
-    title: "OSHA Compliant",
-    subtitle: "29 CFR 1926.1412 ready",
   },
   {
     icon: XCircle,
@@ -43,15 +28,6 @@ export function TrustBadges() {
       className="bg-white/5 border-y border-white/10 py-16"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="text-center text-sm font-semibold uppercase tracking-wider text-amber-400 mb-10"
-        >
-          Trusted by crane companies nationwide
-        </motion.p>
         <motion.div
           initial="hidden"
           whileInView="visible"

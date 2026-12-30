@@ -40,7 +40,7 @@ const PAIN_POINTS = [
     icon: Search,
     title: "Deficiency Tracking",
     paperPain: "Paper checklist shows problem was noted. But was it fixed? When? By whom? No follow-up system. Dangerous equipment stays in service.",
-    digitalSolution: "Deficiencies auto-lock equipment until resolved. Photo proof of repairs required. Complete audit trail from discovery to fix."
+    digitalSolution: "Photo proof of repairs required. Complete audit trail from discovery to fix."
   },
   {
     icon: Calculator,
@@ -119,7 +119,7 @@ export default function PaperComparisonPage() {
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">The Numbers Don't Lie</h2>
               <p className="text-gray-600 max-w-2xl mx-auto">
-                These aren't marketing claims. They're based on real data from crane companies that made the switch.
+                A side-by-side look at paper logs and digital inspection records.
               </p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -277,15 +277,6 @@ export default function PaperComparisonPage() {
                   <p><strong>10:00 AM:</strong> OSHA reviews perfect documentation</p>
                   <p><strong>Result:</strong> Zero citations. Inspector commends record-keeping.</p>
                 </div>
-              </div>
-            </div>
-
-            <div className="mt-8 text-center">
-              <div className="bg-blue-50 rounded-xl p-6 border border-blue-200 inline-block">
-                <p className="text-blue-800 text-sm max-w-lg">
-                  <strong>Real quote from OSHA inspector:</strong> "This is exactly what we want to see. 
-                  Complete records, photo evidence, clear deficiency tracking. You guys know what you're doing."
-                </p>
               </div>
             </div>
           </div>

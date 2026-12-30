@@ -5,20 +5,20 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Book a Demo — See CraneCheck in Action",
-  description: "Schedule a personalized demo of CraneCheck crane inspection software. See digital checklists, compliance tracking, and audit-ready reports for your fleet.",
+  description: "Schedule a personalized demo of CraneCheck crane inspection software. See digital checklists, compliance tracking, and PDF reports for your fleet.",
   alternates: { canonical: "/demo" },
 };
 
 const DEMO_INCLUDES = [
   { icon: Smartphone, title: "Live Walkthrough", desc: "See the mobile inspection flow your operators will use daily — from pre-shift checks to full periodic inspections." },
   { icon: Shield, title: "Compliance Dashboard", desc: "Watch how CraneCheck tracks 29 CFR 1926 compliance across your entire fleet in real time." },
-  { icon: BarChart3, title: "Reporting & Audits", desc: "Generate audit-ready PDF reports in seconds. We'll show you exactly what OSHA inspectors want to see." },
+  { icon: BarChart3, title: "Reporting & Audits", desc: "Generate PDF reports in seconds. We'll show you exactly what OSHA inspectors want to see." },
   { icon: Users, title: "Fleet Management", desc: "Multi-crane dashboard, operator assignments, and maintenance scheduling — tailored to your fleet size." },
 ];
 
 const STATS = [
   { value: "Digital", label: "Replace paper checklists entirely" },
-  { value: "Instant", label: "Audit-ready reports on demand" },
+  { value: "Instant", label: "PDF reports on demand" },
   { value: "5 min", label: "Setup time — no IT department needed" },
 ];
 
@@ -48,7 +48,7 @@ export default function DemoPage() {
                 </h1>
                 <p className="text-lg text-gray-300 mb-8">
                   Get a personalized walkthrough of CraneCheck tailored to your fleet.
-                  See how digital inspections, automatic compliance tracking, and audit-ready reports
+                  See how digital inspections, deficiency tracking, and PDF reports
                   work for crane companies like yours.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -169,7 +169,7 @@ export default function DemoPage() {
               </div>
               <div>
                 <div className="text-3xl font-bold text-brand">29 CFR</div>
-                <p className="text-sm text-gray-600 mt-1">Subpart CC compliance built in</p>
+                <p className="text-sm text-gray-600 mt-1">Structured around Subpart CC</p>
               </div>
             </div>
           </div>

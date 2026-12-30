@@ -10,7 +10,7 @@ const FEATURES = [
   "Unlimited inspections",
   "All crane type templates",
   "Photo evidence & GPS tagging",
-  "Deficiency tracking & auto-lock",
+  "Deficiency tracking",
   "PDF compliance reports",
   "Team management & NCCCO tracking",
   "Equipment registry",

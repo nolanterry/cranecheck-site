@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://cranecheck.co"),
   title: { default: "CraneCheck — OSHA Crane Inspection Software", template: "%s | CraneCheck" },
-  description: "Mobile-first crane inspection compliance software. Replace paper checklists, pass OSHA audits, and protect your company from $165K fines.",
+  description: "Digital crane inspection record keeping, structured around 29 CFR 1926.1412. Replace paper checklists and keep records organized.",
   openGraph: {
     type: "website",
     siteName: "CraneCheck",
@@ -48,11 +48,6 @@ const structuredData = [
       priceCurrency: "USD",
       priceValidUntil: "2027-12-31",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      ratingCount: "127",
-    },
   },
   {
     "@context": "https://schema.org",
@@ -75,22 +70,6 @@ const structuredData = [
     mainEntity: [
       {
         "@type": "Question",
-        name: "Does CraneCheck meet OSHA's 29 CFR 1926.1412 requirements?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. CraneCheck's inspection templates are built directly from the requirements in 29 CFR 1926.1412 for construction cranes and 29 CFR 1910.179 for overhead and gantry cranes. Every checkpoint maps to a specific regulatory requirement.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can my operators use CraneCheck without cell service?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. CraneCheck works offline on any smartphone. Operators can complete full inspections, take photos, and flag deficiencies without connectivity. Everything syncs automatically when they're back in range.",
-        },
-      },
-      {
-        "@type": "Question",
         name: "How long does it take to complete an inspection?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -102,7 +81,7 @@ const structuredData = [
         name: "What happens when an operator finds a deficiency?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "CraneCheck automatically locks the crane from further operation until the issue is resolved. The deficiency is logged with photos, assigned for corrective action, and tracked through resolution. Safety directors get instant notifications.",
+          text: "The deficiency is logged with photos, assigned for corrective action, and tracked through resolution. Safety directors get instant notifications.",
         },
       },
       {

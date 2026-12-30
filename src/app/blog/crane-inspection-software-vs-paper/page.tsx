@@ -482,9 +482,8 @@ export default function CraneInspectionSoftwareVsPaperPage() {
                 The platform includes OSHA-aligned checklists for every inspection type
                 required under 29 CFR 1926.1412 and 29 CFR 1910.179, automatic
                 timestamps and GPS verification, inline photo evidence, instant
-                deficiency alerts, and audit-ready reports that can be generated in
-                seconds. It works fully offline on both iOS and Android, so inspectors
-                can complete their checks even on remote sites with no cell coverage.
+                deficiency alerts, and reports that can be generated in
+                seconds.
               </p>
               <p>
                 For safety managers overseeing multiple sites, CraneCheck provides a
@@ -516,8 +515,8 @@ export default function CraneInspectionSoftwareVsPaperPage() {
                 Ready to Replace Your Paper Logs?
               </h2>
               <p className="text-gray-300 max-w-xl mx-auto mb-8">
-                CraneCheck gives your team OSHA-compliant digital inspections with
-                automatic timestamps, photo evidence, and audit-ready reports. Start
+                CraneCheck gives your team digital inspections with
+                automatic timestamps, photo evidence, and PDF reports. Start
                 your free trial today &mdash; no credit card required.
               </p>
               <a
