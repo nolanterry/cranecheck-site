@@ -64,9 +64,11 @@ export default function Home() {
           </div>
           <div>
             <SampleRecord />
-            <Link href="/checklist" className="btn-main mt-5">
-              Open this as a printable checklist
-            </Link>
+            <p className="mt-3">
+              <Link href="/checklist#monthly" className="link font-semibold text-[1.05rem] inline-flex items-center min-h-[44px]">
+                Print this monthly sheet
+              </Link>
+            </p>
           </div>
         </section>
 
